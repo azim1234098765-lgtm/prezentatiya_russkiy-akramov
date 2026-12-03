@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,600;0,700;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
   <script>
-    // Конфигурация цветов и шрифтов в стиле старого дуба, киновари и пергамента
+    // Настройка цветовой палитры и шрифтов в духе старого дуба, киновари и пергамента
     tailwind.config = {
       theme: {
         extend: {
@@ -37,7 +37,7 @@
   </script>
 
   <style>
-    /* Основной тёмно-коричневый фон в духе состаренного дерева и кожи */
+    /* Основной тёмно-коричневый фон с мягким свечением киновари и золота */
     body {
       background-color: #120B07;
       background-image:
@@ -49,7 +49,7 @@
       overflow-x: hidden;
     }
 
-    /* Тёмная панель проекта с золотой и киноварной окантовкой */
+    /* Панель в стиле тёмного дерева и тиснёной кожи */
     .dark-scroll-panel {
       background: linear-gradient(165deg, rgba(38, 23, 14, 0.96) 0%, rgba(28, 17, 10, 0.98) 100%);
       border: 2px solid rgba(197, 155, 39, 0.55);
@@ -58,7 +58,7 @@
         0 14px 34px rgba(0, 0, 0, 0.65);
     }
 
-    /* Пергаментная карточка для сцен разбора, тестов, кроссворда и памятки */
+    /* Пергаментная поверхность для карточек разбора, тестов, кроссворда и памятки */
     .parchment-sheet {
       background: linear-gradient(180deg, #EFE2C8 0%, #DFCCA8 100%);
       color: #21130B;
@@ -68,7 +68,7 @@
         0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Буквица-инициал в древнерусском стиле */
+    /* Буквица-инициал для правил памятки */
     .lettrine::first-letter {
       float: left;
       font-family: 'Cormorant Infant', serif;
@@ -81,7 +81,7 @@
       font-weight: 700;
     }
 
-    /* Анимация фоновых частиц при отсутствии пользовательского фонового видео */
+    /* Плавающие фоновые частицы при отсутствии пользовательского фонового видео */
     @keyframes driftEmber {
       0% { transform: translateY(16px) translateX(0px) scale(0.8); opacity: 0; }
       25% { opacity: 0.65; }
@@ -95,6 +95,7 @@
       animation: driftEmber linear infinite;
     }
 
+    /* Плавное покачивание сцены внутри плеера */
     @keyframes scenePulse {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
@@ -153,12 +154,12 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#C59B27] selection:text-[#120B07]">
 
-  <!-- Контейнер уведомлений -->
+  <!-- Контейнер всплывающих уведомлений -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- СЛОТ ЗАДНЕГО ФОНА №1 (ШАПКА-ГЕРОЙ)                                     -->
-  <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.hero в блоке <script>. -->
+  <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.hero в скрипте.     -->
   <!-- ===================================================================== -->
   <header class="relative overflow-hidden border-b-2 border-[#C59B27] bg-[#1C110A] shadow-2xl">
     <video id="hero-bg-video" autoplay muted loop playsinline
@@ -168,7 +169,7 @@
     <div class="absolute inset-0 bg-gradient-to-b from-[#120B07]/75 via-[#1C110A]/80 to-[#120B07]/95 pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      <!-- Верхняя панель управления темой и автором -->
+      <!-- Верхняя панель: сведения об авторе и переключатель тем -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#C59B27]/30 pb-5">
         <div class="space-y-1">
           <div class="text-xs uppercase tracking-widest text-[#C59B27] font-bold">
@@ -274,7 +275,7 @@
                       <span id="anime-play-label">Запустить видео (02:00)</span>
                     </button>
 
-                    <!-- Единственный разрешённый смайлик: иконка голоса 🎙 -->
+                    <!-- Кнопка переключения озвучки -->
                     <button id="voice-btn" onclick="toggleVoiceAudio()" class="px-3 py-1.5 rounded-lg bg-[#26170E] hover:bg-[#362014] border border-[#C59B27]/50 text-[#E5C158] font-bold text-xs flex items-center gap-1.5 transition">
                       <span>🎙</span>
                       <span id="voice-label">Голос: ВКЛ</span>
@@ -436,7 +437,7 @@
 
   <script>
     // =======================================================================
-    // ХУКИ ДЛЯ ДОБАВЛЕНИЯ ВАШИХ ВИДЕОФАЙЛОВ
+    // ХУКИ ДЛЯ ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЬСКИХ ВИДЕОФАЙЛОВ
     // =======================================================================
     window.USER_BG_VIDEOS = {
       hero: '',     // <-- Фоновое видео для шапки (например, 'bg-hero.mp4')
@@ -450,19 +451,19 @@
     ];
 
     // =======================================================================
-    // ЖЁСТКИЙ ПОРЯДОК АУДИОДОРОЖЕК:
-    // Индекс 0 (Видео 1) -> 'azim.mp3'
-    // Индекс 1 (Видео 2) -> 'aziz.mp3'
-    // Индекс 2 (Видео 3) -> 'azizz.mp3'
+    // СТРОГОЕ СООТВЕТСТВИЕ АУДИОДОРОЖЕК ВИДЕОРОЛИКАМ:
+    // Видео 1 (индекс 0) -> 'azim.mp3'
+    // Видео 2 (индекс 1) -> 'laziz.mp3'
+    // Видео 3 (индекс 2) -> 'aziz.mp3'
     // =======================================================================
     window.VOICE_AUDIO_TRACKS = [
-      'aziz.mp3',
-      
-      'azim.mp3'
+      'azim.mp3',
+      'laziz.mp3',
+      'aziz.mp3'
     ];
 
     // =======================================================================
-    // УЧЕБНЫЕ ДАННЫЕ ПО ТЕМАМ: ФРАЗЕОЛОГИЯ И СЛОВООБРАЗОВАНИЕ
+    // ДАННЫЕ ПО ТЕМАМ: ФРАЗЕОЛОГИЯ И СЛОВООБРАЗОВАНИЕ
     // =======================================================================
     const CONTENT_DATA = {
       phraseology: {
@@ -595,7 +596,7 @@
               {
                 start: 42, end: 82,
                 label: "Сцена 3 из 5 • Пример 1 (00:42–01:22)",
-                narration: "Первый пример. Исходный вариант: «В этом споре он тянул одеяло на себя и не уступал ни шагу». Исправление: «В этом споре он тянул одеяло на себя» — здесь норма сохранена, а вот частая ошибка в речи звучит так: «тянуть одеяло на свою сторону». Правильный вариант по словарю: «тянуть одеяло на себя». Объяснение: в устойчивом выражении нельзя менять слова на синонимы или добавлять лишние слова — состав фразеологизма закреплён нормой.",
+                narration: "Первый пример. Исходный вариант: «В этом споре он тянул одеяло на себя и не уступал ни шагу». Частая ошибка в речи звучит так: «тянуть одеяло на свою сторону». Правильный вариант по словарю: «тянуть одеяло на себя». Объяснение: в устойчивом выражении нельзя менять слова на синонимы или добавлять лишние слова — состав фразеологизма закреплён нормой.",
                 type: "example",
                 wrong: "Частая ошибка в речи: «тянуть одеяло на свою сторону».",
                 right: "Верно по словарю: «тянуть одеяло на себя».",
@@ -604,7 +605,7 @@
               {
                 start: 82, end: 105,
                 label: "Сцена 4 из 5 • Пример 2 (01:22–01:45)",
-                narration: "Второй пример. Исходный вариант: «Его слова сыграли решающую роль в нашем решении». Исправление: если ученик пишет «сыграли решающее значение», это ошибка — смешение двух выражений: «играть роль» и «иметь значение». Верно: «сыграли решающую роль» или «имели решающее значение».",
+                narration: "Второй пример. Исходный вариант: «Его слова сыграли решающую роль в нашем решении». Если ученик пишет «сыграли решающее значение», это ошибка — смешение двух выражений: «играть роль» и «иметь значение». Верно: «сыграли решающую роль» или «имели решающее значение».",
                 type: "example",
                 wrong: "Ошибка смешения: «слова сыграли решающее значение».",
                 right: "Верно: «сыграли решающую роль» или «имели решающее значение».",
@@ -1144,8 +1145,10 @@
     };
 
     // =======================================================================
-    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И УПРАВЛЕНИЕ АУДИОДОРОЖКАМИ
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И СТРОГОЕ УПРАВЛЕНИЕ АУДИОДОРОЖКАМИ
     // =======================================================================
+    const STRICT_TRACK_ORDER = ['azim.mp3', 'laziz.mp3', 'aziz.mp3'];
+
     const appState = {
       topic: 'phraseology',
       videoIdx: 0,
@@ -1157,101 +1160,123 @@
       voiceOn: true,
       cwWordIdx: 0,
       cwGrid: {},
-      audioSessionToken: 0
+      audioToken: 0
     };
 
-    // Единственный экземпляр Audio для жёстко привязанного трека текущего ролика
+    // Выделенный плеер для воспроизведения дорожки текущего видеоролика
     const voicePlayer = new Audio();
     voicePlayer.preload = 'auto';
 
-    // Возвращает точное имя файла для выбранного ролика: 0 -> azim.mp3, 1 -> aziz.mp3, 2 -> azizz.mp3
-    function getStrictTrackForVideo(videoIdx) {
-      const defaults = ['azim.mp3', 'aziz.mp3', 'azizz.mp3'];
-      const list = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS : defaults;
-      return list[videoIdx] || defaults[videoIdx] || defaults[0];
+    // Возвращает имя MP3 строго по индексу видео: 0 -> azim.mp3, 1 -> laziz.mp3, 2 -> aziz.mp3
+    function resolveTrackByVideoIndex(idx) {
+      const safeIdx = idx === 0 || idx === 1 || idx === 2 ? idx : 0;
+      const customList = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS : null;
+      const candidate = customList && typeof customList[safeIdx] === 'string' && customList[safeIdx].trim()
+        ? customList[safeIdx].trim()
+        : STRICT_TRACK_ORDER[safeIdx];
+      return candidate;
     }
 
-    // Полная остановка и сброс текущего аудио и синтеза речи
-    function stopVoiceCompletely() {
-      appState.audioSessionToken += 1;
+    // Полная остановка любого активного аудио и синтезатора речи
+    function stopAllVoiceOutput() {
+      appState.audioToken += 1;
       try {
         voicePlayer.pause();
-        voicePlayer.currentTime = 0;
-      } catch (e) {
-        // Игнорируем ошибку сброса позиции до загрузки метаданных
+        voicePlayer.removeAttribute('src');
+        voicePlayer.load();
+      } catch (err) {
+        // Игнорируем ошибку сброса медиаэлемента
       }
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
-        } catch (e) {
-          // Игнорируем ошибку синтезатора речи
+        } catch (err) {
+          // Игнорируем ошибку остановки речевого синтезатора
         }
       }
     }
 
-    // Резервный синтез речи через Web Speech API, если MP3 не загрузился или недоступен
-    function speakFallbackNarration(text, token) {
+    // Резервное озвучивание текста текущей сцены, если MP3 недоступен
+    function fallbackSpeakNarration(text, token) {
       if (!appState.voiceOn || !appState.playing) return;
+      if (token !== appState.audioToken) return;
       if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
-      if (token !== appState.audioSessionToken) return;
 
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'ru-RU';
-        utter.rate = 1.0;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        // Игнорируем ошибки речевого движка
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ru-RU';
+        utterance.rate = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Игнорируем ошибку синтеза речи в окружении без TTS
       }
     }
 
-    // Запуск аудиодорожки строго для текущего appState.videoIdx
-    function playStrictAudioForCurrentVideo(fromStart = false) {
-      stopVoiceCompletely();
+    // Загружает и воспроизводит исключительно трек, соответствующий текущему appState.videoIdx
+    function syncAudioToActiveVideo(fromStart = false) {
+      const targetVideoIndex = appState.videoIdx;
+      const trackFile = resolveTrackByVideoIndex(targetVideoIndex);
+      stopAllVoiceOutput();
+
       if (!appState.voiceOn || !appState.playing) return;
 
-      const currentToken = appState.audioSessionToken;
-      const trackFile = getStrictTrackForVideo(appState.videoIdx);
-      const vidObj = CONTENT_DATA[appState.topic].videos[appState.videoIdx];
-      const currentChapter = vidObj.chapters[Math.max(0, appState.activeChapter)];
+      const currentToken = appState.audioToken;
+      const vidObj = CONTENT_DATA[appState.topic].videos[targetVideoIndex];
+      const chapObj = vidObj && vidObj.chapters
+        ? vidObj.chapters[Math.max(0, appState.activeChapter)]
+        : null;
 
-      voicePlayer.src = trackFile;
-      voicePlayer.load();
-
-      const applySeekAndPlay = () => {
-        if (currentToken !== appState.audioSessionToken || !appState.playing || !appState.voiceOn) return;
-        try {
-          const targetTime = fromStart ? 0 : Math.min(appState.sec, isNaN(voicePlayer.duration) ? appState.sec : voicePlayer.duration);
-          voicePlayer.currentTime = Math.max(0, targetTime);
-        } catch (e) {
-          // Игнорируем ошибку установки времени до готовности потока
-        }
-
-        const playPromise = voicePlayer.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.catch(() => {
-            // Если локальный/внешний MP3 не открылся, запускаем резервную озвучку текста сцены
-            speakFallbackNarration(currentChapter.narration, currentToken);
-          });
+      let fallbackTriggered = false;
+      const triggerFallbackOnce = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        if (currentToken === appState.audioToken && appState.videoIdx === targetVideoIndex && appState.playing && appState.voiceOn) {
+          fallbackSpeakNarration(chapObj ? chapObj.narration : '', currentToken);
         }
       };
 
-      voicePlayer.addEventListener('error', () => {
-        if (currentToken === appState.audioSessionToken && appState.playing && appState.voiceOn) {
-          speakFallbackNarration(currentChapter.narration, currentToken);
+      voicePlayer.src = trackFile;
+
+      const startPlaybackAtTime = () => {
+        if (currentToken !== appState.audioToken || appState.videoIdx !== targetVideoIndex || !appState.playing || !appState.voiceOn) {
+          return;
         }
-      }, { once: true });
+        try {
+          if (fromStart) {
+            voicePlayer.currentTime = 0;
+          } else if (Number.isFinite(voicePlayer.duration) && voicePlayer.duration > 0) {
+            voicePlayer.currentTime = Math.min(appState.sec, Math.max(0, voicePlayer.duration - 0.1));
+          } else {
+            voicePlayer.currentTime = Math.max(0, appState.sec);
+          }
+        } catch (err) {
+          // Игнорируем ошибку позиционирования до полной готовности потока
+        }
+
+        try {
+          const playResult = voicePlayer.play();
+          if (playResult && typeof playResult.catch === 'function') {
+            playResult.catch(() => {
+              triggerFallbackOnce();
+            });
+          }
+        } catch (err) {
+          triggerFallbackOnce();
+        }
+      };
+
+      voicePlayer.addEventListener('error', triggerFallbackOnce, { once: true });
 
       if (voicePlayer.readyState >= 1) {
-        applySeekAndPlay();
+        startPlaybackAtTime();
       } else {
-        voicePlayer.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
-        setTimeout(() => {
-          if (currentToken === appState.audioSessionToken && voicePlayer.paused && appState.playing && appState.voiceOn) {
-            applySeekAndPlay();
-          }
-        }, 350);
+        voicePlayer.addEventListener('loadedmetadata', startPlaybackAtTime, { once: true });
+        try {
+          voicePlayer.load();
+        } catch (err) {
+          triggerFallbackOnce();
+        }
       }
     }
 
@@ -1373,7 +1398,6 @@
     }
 
     function selectVideo(idx) {
-      // Останавливаем предыдущий ролик и аудиодорожку до смены индекса
       stopVideoPlayback();
       appState.videoIdx = idx;
       appState.sec = 0;
@@ -1434,7 +1458,7 @@
       appState.activeChapter = -1;
       renderVideoFrame(true);
       if (appState.playing && appState.voiceOn) {
-        playStrictAudioForCurrentVideo(false);
+        syncAudioToActiveVideo(false);
       }
     }
 
@@ -1445,7 +1469,7 @@
       appState.activeChapter = -1;
       renderVideoFrame(true);
       if (appState.playing && appState.voiceOn) {
-        playStrictAudioForCurrentVideo(false);
+        syncAudioToActiveVideo(false);
       }
     }
 
@@ -1453,16 +1477,16 @@
       if (appState.playing) {
         stopVideoPlayback();
       } else {
-        let startedFromZero = false;
+        let fromBeginning = false;
         if (appState.sec >= 120) {
           appState.sec = 0;
           appState.activeChapter = -1;
-          startedFromZero = true;
+          fromBeginning = true;
         }
         appState.playing = true;
         document.getElementById('anime-play-label').textContent = 'Пауза';
         renderVideoFrame(true);
-        playStrictAudioForCurrentVideo(startedFromZero);
+        syncAudioToActiveVideo(fromBeginning);
 
         appState.timerId = setInterval(() => {
           appState.sec += 1;
@@ -1484,7 +1508,7 @@
         clearInterval(appState.timerId);
         appState.timerId = null;
       }
-      stopVoiceCompletely();
+      stopAllVoiceOutput();
       const label = document.getElementById('anime-play-label');
       if (label) {
         label.textContent = appState.sec > 0 && appState.sec < 120 ? 'Продолжить (02:00)' : 'Запустить видео (02:00)';
@@ -1497,11 +1521,11 @@
       if (appState.voiceOn) {
         lbl.textContent = 'Голос: ВКЛ';
         if (appState.playing) {
-          playStrictAudioForCurrentVideo(false);
+          syncAudioToActiveVideo(false);
         }
       } else {
         lbl.textContent = 'Голос: ВЫКЛ';
-        stopVoiceCompletely();
+        stopAllVoiceOutput();
       }
     }
 
@@ -1890,7 +1914,7 @@
       try {
         document.execCommand('copy');
         showToast('Памятка скопирована в буфер обмена', 'success');
-      } catch (e) {
+      } catch (err) {
         showToast('Не удалось скопировать текст', 'error');
       }
       document.body.removeChild(ta);
