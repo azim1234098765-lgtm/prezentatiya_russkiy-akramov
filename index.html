@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Русский язык • 10 класс (СОР-2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,600;0,700;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <script>
+    // Настройка цветовой палитры и шрифтов в духе старого дуба, киновари и пергамента
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Philosopher', 'Cormorant Infant', 'serif'],
+            serif: ['PT Serif', 'Georgia', 'serif'],
+            ornate: ['Cormorant Infant', 'serif'],
+          },
+          colors: {
+            oakDark: '#120B07',
+            oakMid: '#1C110A',
+            oakCard: '#26170E',
+            parchment: '#EADBC0',
+            parchmentSoft: '#D7C39F',
+            inkLight: '#F5EBDD',
+            inkDark: '#21130B',
+            cinnabar: '#A32222',
+            cinnabarDeep: '#741414',
+            dullGold: '#C59B27',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Основной тёмно-коричневый фон с мягким свечением киновари и золота */
+    body {
+      background-color: #120B07;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(163, 34, 34, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(197, 155, 39, 0.025) 0px, rgba(197, 155, 39, 0.025) 1px, transparent 1px, transparent 5px);
+      color: #F5EBDD;
+      font-family: 'PT Serif', serif;
+      overflow-x: hidden;
+    }
+
+    /* Панель в стиле тёмного дерева и тиснёной кожи */
+    .dark-scroll-panel {
+      background: linear-gradient(165deg, rgba(38, 23, 14, 0.96) 0%, rgba(28, 17, 10, 0.98) 100%);
+      border: 2px solid rgba(197, 155, 39, 0.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(163, 34, 34, 0.35),
+        0 14px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Пергаментная поверхность для карточек разбора, тестов, кроссворда и памятки */
+    .parchment-sheet {
+      background: linear-gradient(180deg, #EFE2C8 0%, #DFCCA8 100%);
+      color: #21130B;
+      border: 2px solid #8A6424;
+      box-shadow:
+        inset 0 0 0 2px rgba(250, 243, 227, 0.55),
+        0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Буквица-инициал для правил памятки */
+    .lettrine::first-letter {
+      float: left;
+      font-family: 'Cormorant Infant', serif;
+      font-size: 2.35rem;
+      line-height: 0.85;
+      padding-top: 3px;
+      padding-right: 7px;
+      padding-bottom: 2px;
+      color: #A32222;
+      font-weight: 700;
+    }
+
+    /* Плавающие фоновые частицы при отсутствии пользовательского фонового видео */
+    @keyframes driftEmber {
+      0% { transform: translateY(16px) translateX(0px) scale(0.8); opacity: 0; }
+      25% { opacity: 0.65; }
+      75% { opacity: 0.45; }
+      100% { transform: translateY(-46px) translateX(14px) scale(1.15); opacity: 0; }
+    }
+    .ambient-ember {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: driftEmber linear infinite;
+    }
+
+    /* Плавное покачивание сцены внутри плеера */
+    @keyframes scenePulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .scene-float {
+      animation: scenePulse 2.8s ease-in-out infinite;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ячейки сетки кроссворда */
+    .cw-cell {
+      width: 36px;
+      height: 36px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .cw-cell {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+      }
+    }
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      outline: none;
+      caret-color: transparent;
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #120B07;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8A6424;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#C59B27] selection:text-[#120B07]">
+
+  <!-- Контейнер всплывающих уведомлений -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- СЛОТ ЗАДНЕГО ФОНА №1 (ШАПКА-ГЕРОЙ)                                     -->
+  <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.hero в скрипте.     -->
+  <!-- ===================================================================== -->
+  <header class="relative overflow-hidden border-b-2 border-[#C59B27] bg-[#1C110A] shadow-2xl">
+    <video id="hero-bg-video" autoplay muted loop playsinline
+           class="hidden absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none">
+    </video>
+    <div id="hero-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#120B07]/75 via-[#1C110A]/80 to-[#120B07]/95 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <!-- Верхняя панель: сведения об авторе и переключатель тем -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#C59B27]/30 pb-5">
+        <div class="space-y-1">
+          <div class="text-xs uppercase tracking-widest text-[#C59B27] font-bold">
+            Русский язык (вариатив) • 10 класс • СОР №2 • Проектная работа №1
+          </div>
+          <div class="flex items-center bg-[#120B07]/90 border border-[#C59B27]/60 rounded-xl px-3 py-1.5 text-sm max-w-md">
+            <span class="text-[#C59B27] mr-2 text-xs font-bold shrink-0">Автор:</span>
+            <input id="author-input" type="text" value="Акрамов Азим, ученик 10 «Ж» класса"
+                   placeholder="Акрамов Азим, ученик 10 «Ж» класса"
+                   class="bg-transparent text-[#F5EBDD] placeholder-[#9E8767] focus:outline-none w-full text-xs sm:text-sm font-medium"
+                   oninput="saveAuthorInfo(this.value)" />
+          </div>
+        </div>
+
+        <!-- Переключатель тем -->
+        <div class="bg-[#120B07] p-1 rounded-xl border border-[#C59B27]/60 flex items-center shadow-inner self-start lg:self-auto" role="group">
+          <button id="btn-topic-phraseology" onclick="switchTopic('phraseology')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow">
+            Фразеология
+          </button>
+          <button id="btn-topic-wordformation" onclick="switchTopic('wordformation')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white">
+            Словообразование
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- ОСНОВНОЕ СОДЕРЖИМОЕ                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- РАЗДЕЛ 1: ТРИ ВИДЕОРОЛИКА (02:00) + ТЕСТ И КРОССВОРД -->
+    <section class="space-y-6">
+      <div class="border-b-2 border-[#C59B27]/50 pb-3">
+        <h1 id="active-topic-heading" class="font-display text-3xl sm:text-4xl font-bold text-[#F5EBDD] tracking-wide">
+          Фразеология
+        </h1>
+      </div>
+
+      <!-- Вкладки выбора одного из 3 видеороликов -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="video-tabs-container"></div>
+
+      <!-- Рабочее окно выбранного двухминутного видеоролика -->
+      <div class="dark-scroll-panel rounded-2xl overflow-hidden fade-in">
+        <!-- Шапка видеоплеера -->
+        <div class="bg-[#1C110A] px-5 sm:px-6 py-4 border-b border-[#C59B27]/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#E5C158]" id="vid-group-label">
+              Ошибки в понимании значения фразеологизмов • 02:00
+            </div>
+            <h2 id="vid-title" class="font-display text-lg sm:text-xl font-bold text-[#F5EBDD] mt-0.5">
+              Название видеоролика
+            </h2>
+          </div>
+          <div class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#26170E] text-[#E5C158] border border-[#C59B27]/50 self-start md:self-auto">
+            Хронометраж: 02:00 (120 сек)
+          </div>
+        </div>
+
+        <!-- СЛОТ ОСНОВНОГО ВИДЕО ДЛЯ КАЖДОГО ИЗ 3 РОЛИКОВ: укажите пути в window.USER_MAIN_VIDEOS -->
+        <div class="p-4 sm:p-6 bg-[#120B07]">
+          <div id="user-main-video-box" class="hidden max-w-4xl mx-auto">
+            <video id="user-main-video-el" controls class="w-full max-h-[460px] rounded-xl bg-black border-2 border-[#C59B27] mx-auto shadow-2xl"></video>
+          </div>
+
+          <!-- Анимированный видеоплеер (02:00) с синхронизированной озвучкой -->
+          <div id="animated-video-box" class="max-w-5xl mx-auto space-y-3">
+            <div id="anime-stage" class="rounded-2xl border-2 border-[#C59B27]/70 bg-gradient-to-br from-[#26170E] via-[#1C110A] to-[#120B07] shadow-2xl overflow-hidden">
+              <div class="bg-black/55 px-4 py-2.5 border-b border-[#C59B27]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="anime-chapter-label" class="font-bold text-[#E5C158] uppercase tracking-wider">
+                  Сцена 1 из 5 • 00:00–00:18
+                </span>
+                <span id="anime-timer-display" class="font-mono font-bold bg-[#A32222] text-[#F5EBDD] px-2.5 py-0.5 rounded border border-[#C59B27]/50">
+                  00:00 / 02:00
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-7 min-h-[310px] flex flex-col justify-between bg-[#EFE2C8] text-[#21130B]">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#A32222] border-b border-[#8A6424]/35 pb-2">
+                  <span id="scene-top-title">Сцена 1 • Тема и автор</span>
+                  <span id="scene-author-credit" class="text-[#6B4B19]">Акрамов Азим, ученик 10 «Ж» класса</span>
+                </div>
+
+                <div id="anime-scene-body" class="my-auto py-4 fade-in"></div>
+
+                <div class="bg-[#1C110A] text-[#F5EBDD] rounded-xl px-4 py-2.5 border border-[#C59B27] text-xs sm:text-sm leading-snug">
+                  <span class="text-[#E5C158] font-bold mr-1.5">Текст ролика:</span>
+                  <span id="anime-subtitle-text">Нажмите кнопку запуска для просмотра видеоролика (02:00).</span>
+                </div>
+              </div>
+
+              <div class="bg-[#120B07] px-4 py-3 border-t border-[#C59B27]/45 space-y-2.5">
+                <div class="relative w-full h-3 bg-[#26170E] rounded-full overflow-hidden cursor-pointer border border-[#8A6424]/60" onclick="seekVideoByClick(event)" title="Перемотка по шкале 00:00 — 02:00">
+                  <div id="anime-progress-bar" class="h-full bg-gradient-to-r from-[#A32222] via-[#C59B27] to-[#E5C158] transition-all duration-200" style="width: 0%"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="anime-play-btn" onclick="toggleVideoPlay()" class="px-4 py-1.5 rounded-lg bg-[#A32222] hover:bg-[#741414] border border-[#C59B27] text-[#F5EBDD] font-bold text-xs transition">
+                      <span id="anime-play-label">Запустить видео (02:00)</span>
+                    </button>
+
+                    <!-- Кнопка переключения озвучки -->
+                    <button id="voice-btn" onclick="toggleVoiceAudio()" class="px-3 py-1.5 rounded-lg bg-[#26170E] hover:bg-[#362014] border border-[#C59B27]/50 text-[#E5C158] font-bold text-xs flex items-center gap-1.5 transition">
+                      <span>🎙</span>
+                      <span id="voice-label">Голос: ВКЛ</span>
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1" id="anime-scene-buttons"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- БЛОК ПОСЛЕ КАЖДОГО ВИДЕО: МИНИ-ТЕСТ (3 ВОПРОСА) И КРОССВОРД -->
+        <div class="p-6 sm:p-8 bg-[#1C110A] border-t border-[#C59B27]/45 space-y-6">
+          <div class="border-b border-[#C59B27]/30 pb-3">
+            <p class="font-display text-base sm:text-lg font-bold text-[#E5C158]">
+              После видео: мини-тест (3 вопроса) и интерактивный кроссворд
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Мини-тест из 3 вопросов -->
+            <div class="xl:col-span-5 parchment-sheet rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#8A6424]/40 pb-2.5">
+                <h3 class="font-display font-bold text-base text-[#21130B]">
+                  Тест к видео <span id="quiz-video-roman">I</span> (3 вопроса)
+                </h3>
+                <span id="quiz-score-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-[#26170E] text-[#E5C158]">
+                  0 / 3
+                </span>
+              </div>
+
+              <div id="mini-quiz-list" class="space-y-4"></div>
+
+              <button onclick="checkMiniQuiz()" class="w-full py-2.5 px-4 rounded-xl bg-[#A32222] hover:bg-[#741414] border border-[#21130B] text-[#F5EBDD] font-bold text-xs sm:text-sm transition">
+                Проверить тест
+              </button>
+            </div>
+
+            <!-- Интерактивный кроссворд -->
+            <div class="xl:col-span-7 parchment-sheet rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#8A6424]/40 pb-2.5">
+                <h3 class="font-display font-bold text-base text-[#21130B]">
+                  Кроссворд к видео <span id="cw-video-roman">I</span>
+                </h3>
+                <div class="flex items-center gap-2">
+                  <button onclick="hintCrossword()" class="px-3 py-1.5 rounded-lg bg-[#DFCCA8] hover:bg-[#CDB382] text-[#21130B] border border-[#8A6424] text-xs font-bold transition">
+                    Подсказка
+                  </button>
+                  <button onclick="checkCrossword()" class="px-3.5 py-1.5 rounded-lg bg-[#26170E] hover:bg-[#3B2316] text-[#E5C158] border border-[#8A6424] text-xs font-bold transition">
+                    Проверить кроссворд
+                  </button>
+                </div>
+              </div>
+
+              <div id="cw-active-clue" class="bg-[#F6ECD6] border border-[#8A6424] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#21130B] font-medium">
+                Выберите слово в сетке или в списке вопросов
+              </div>
+
+              <div class="flex flex-col lg:flex-row gap-5 items-center lg:items-start">
+                <div class="overflow-x-auto max-w-full p-2.5 bg-[#CBB284] rounded-xl border-2 border-[#8A6424] shrink-0">
+                  <div id="crossword-grid" class="grid gap-1 mx-auto"></div>
+                </div>
+                <div id="crossword-clues-list" class="space-y-2 text-xs sm:text-sm w-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- СЛОТ ЗАДНЕГО ФОНА №2 (РАЗДЕЛИТЕЛЬНАЯ СЕКЦИЯ)                          -->
+    <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.divider в скрипте.  -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden rounded-2xl border-2 border-[#C59B27]/60 min-h-[140px] flex items-center justify-center text-center px-6 py-8 bg-[#1C110A] shadow-xl">
+      <video id="divider-bg-video" autoplay muted loop playsinline
+             class="hidden absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none">
+      </video>
+      <div id="divider-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+      <div class="absolute inset-0 bg-[#120B07]/70 pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-1">
+        <div class="text-xs uppercase tracking-widest text-[#C59B27] font-bold">Фон секции</div>
+        <div class="font-display text-lg sm:text-2xl font-bold text-[#F5EBDD]">
+          Точное слово и выверенная форма сохраняют смысл высказывания
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ТРЕНАЖЁР СОР НА 5 ЗАДАНИЙ                                             -->
+    <!-- ===================================================================== -->
+    <section class="dark-scroll-panel rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C59B27]/35 pb-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#E5C158]">
+            Итоговый тренажёр (5 заданий)
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F5EBDD] mt-0.5">
+            Тренажёр СОР по всем трём видам ошибок
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="resetSorTrainer()" class="px-4 py-2.5 rounded-xl bg-[#1C110A] hover:bg-[#2E1B11] text-[#E6D6BC] border border-[#C59B27]/50 text-xs sm:text-sm font-bold transition">
+            Сбросить ответы
+          </button>
+          <button onclick="submitSorTrainer()" class="px-5 py-2.5 rounded-xl bg-[#A32222] hover:bg-[#741414] text-[#F5EBDD] border border-[#C59B27] text-xs sm:text-sm font-bold transition">
+            Проверить 5 заданий
+          </button>
+        </div>
+      </div>
+
+      <div id="sor-questions-container" class="space-y-4"></div>
+
+      <div id="sor-result-box" class="hidden parchment-sheet rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div id="sor-score-heading" class="font-display text-xl font-bold text-[#21130B]">Результат: 0 из 5</div>
+          <p id="sor-score-comment" class="text-xs sm:text-sm text-[#452B18] mt-1"></p>
+        </div>
+        <div id="sor-percent-pill" class="font-display text-2xl font-bold px-5 py-2.5 rounded-xl bg-[#A32222] text-[#F5EBDD] border border-[#21130B]">
+          0%
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ПАМЯТКА ИЗ 5 ПРАВИЛ                                                  -->
+    <!-- ===================================================================== -->
+    <section class="dark-scroll-panel rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C59B27]/35 pb-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#E5C158]">
+            Учебная памятка (5 правил)
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F5EBDD] mt-0.5">
+            Памятка по теме: <span id="memo-topic-title" class="text-[#E5C158]">Фразеология</span>
+          </h2>
+        </div>
+
+        <button onclick="copyMemoText()" class="px-4 py-2.5 rounded-xl bg-[#A32222] hover:bg-[#741414] border border-[#C59B27] text-[#F5EBDD] text-xs sm:text-sm font-bold transition self-start sm:self-auto">
+          Скопировать памятку
+        </button>
+      </div>
+
+      <div id="memo-rules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#120B07] border-t-2 border-[#C59B27]/50 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C8B28E]">
+      <div id="footer-author-line">Акрамов Азим, ученик 10 «Ж» класса • Русский язык (вариатив), СОР №2</div>
+      <div class="font-ornate italic text-sm text-[#E5C158]">Проект 10 «Ж» класса</div>
+    </div>
+  </footer>
+
+  <script>
+    // =======================================================================
+    // ХУКИ ДЛЯ ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЬСКИХ ВИДЕОФАЙЛОВ
+    // =======================================================================
+    window.USER_BG_VIDEOS = {
+      hero: '',     // <-- Фоновое видео для шапки (например, 'bg-hero.mp4')
+      divider: ''   // <-- Фоновое видео для разделительной секции (например, 'bg-section.mp4')
+    };
+
+    window.USER_MAIN_VIDEOS = [
+      null, // <-- Видео 1 (02:00)
+      null, // <-- Видео 2 (02:00)
+      null  // <-- Видео 3 (02:00)
+    ];
+
+    // =======================================================================
+    // СТРОГОЕ СООТВЕТСТВИЕ АУДИОДОРОЖЕК ВИДЕОРОЛИКАМ:
+    // Видео 1 (индекс 0) -> 'azim.mp3'
+    // Видео 2 (индекс 1) -> 'laziz.mp3'
+    // Видео 3 (индекс 2) -> 'aziz.mp3'
+    // =======================================================================
+    window.VOICE_AUDIO_TRACKS = [
+      'azim.mp3',
+      'laziz.mp3',
+      'aziz.mp3'
+    ];
+
+    // =======================================================================
+    // ДАННЫЕ ПО ТЕМАМ: ФРАЗЕОЛОГИЯ И СЛОВООБРАЗОВАНИЕ
+    // =======================================================================
+    const CONTENT_DATA = {
+      phraseology: {
+        name: "Фразеология",
+        videos: [
+          {
+            roman: "I",
+            shortTab: "I. Значение фразеологизмов",
+            groupLabel: "Ошибки в понимании значения фразеологизмов • 02:00",
+            title: "Видео 1 (02:00). Ошибки в понимании значения фразеологизмов",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Приветствую вас, друзья! Это проект по русскому языку, тема — фразеология. Автор работы — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: фразеология (ошибки в понимании значения)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Проверка толкований по фразеологическим словарям"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "Сейчас я покажу фрагмент моей работы над проектом: я собирал фразеологизмы из ученических сочинений, проверял их толкования по словарю и выписывал самые частые промахи.",
+                type: "work",
+                stats: [
+                  { k: "Источники", v: "3 словаря и учебник" },
+                  { k: "Материалы", v: "6 примеров ошибок" },
+                  { k: "Проверка", v: "10+ одноклассников" }
+                ]
+              },
+              {
+                start: 42, end: 76,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:16)",
+                narration: "Смотрим первый пример. Исходный вариант: «Он был белой вороной в классе, потому что учился на одни пятёрки и со всеми дружил». Исправление: «Он был белой вороной в классе, потому что не разделял общих привычек и резко выделялся среди остальных». Объяснение: «белая ворона» — это человек, который выделяется среди окружающих, не похож на других, а вовсе не тот, кто со всеми одинаков и дружит.",
+                type: "example",
+                wrong: "«Он был белой вороной в классе, потому что учился на одни пятёрки и со всеми дружил».",
+                right: "«Он был белой вороной в классе, потому что не разделял общих привычек и резко выделялся среди остальных».",
+                explain: "«Белая ворона» — человек, резко выделяющийся среди окружающих, не похожий на других."
+              },
+              {
+                start: 76, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:16–01:45)",
+                narration: "Второй пример. Исходный вариант: «Мы работали засучив рукава, то есть совсем не старались и делали всё кое-как». Исправление: «Мы работали засучив рукава — энергично, усердно и с полной отдачей». Объяснение: выражение означает трудиться активно и добросовестно, а не спустя рукава.",
+                type: "example",
+                wrong: "«Мы работали засучив рукава, то есть совсем не старались и делали всё кое-как».",
+                right: "«Мы работали засучив рукава — энергично, усердно и с полной отдачей».",
+                explain: "«Засучив рукава» означает усердно и активно трудиться (противоположно «спустя рукава»)."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Мой совет: не угадывайте смысл устойчивого выражения на слух — всегда проверяйте значение по фразеологическому словарю.",
+                type: "advice",
+                advice: "Не угадывайте смысл устойчивого выражения на слух — всегда проверяйте значение по фразеологическому словарю."
+              }
+            ],
+            quiz: [
+              {
+                q: "В каком предложении фразеологизм «кануть в Лету» употреблён верно?",
+                options: [
+                  "Летом мы канули в Лету на чёрном море.",
+                  "Многие старинные обычаи давно канули в Лету.",
+                  "Он быстро канул в Лету и вернулся через час."
+                ],
+                correct: 1,
+                explain: "«Кануть в Лету» означает «навсегда исчезнуть, забыться»."
+              },
+              {
+                q: "Что означает фразеологизм «прокрустово ложе»?",
+                options: [
+                  "Удобную походную кровать",
+                  "Жёсткие рамки, искусственную мерку, под которую подгоняют явления",
+                  "Долгую дорогу домой"
+                ],
+                correct: 1,
+                explain: "Выражение означает насильственное подгонять что-либо под искусственные рамки."
+              },
+              {
+                q: "Какая ошибка в фразе: «Смелый разведчик был не робкого десятка и испугался тени»?",
+                options: [
+                  "Неверно понято значение: «не робкого десятка» — храбрый, смелый",
+                  "Неправильно поставлена запятая",
+                  "Ошибок в предложении нет"
+                ],
+                correct: 0,
+                explain: "«Не робкого десятка» означает «смелый, храбрый», поэтому сочетание с «испугался» логически противоречиво."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 1, col: 1, answer: "ЛЕТА", clue: "Река забвения из оборота «кануть в ...» (4 буквы)" },
+                { num: 2, dir: "down", row: 0, col: 3, answer: "МЕДВЕДЬ", clue: "Персонаж басни об опасной «услуге» (7 букв)" },
+                { num: 3, dir: "across", row: 4, col: 2, answer: "ДОЛЯ", clue: "Львиная ... — большая часть чего-либо (4 буквы)" },
+                { num: 4, dir: "across", row: 6, col: 1, answer: "ПЯТА", clue: "Ахиллесова ... — уязвимое место (4 буквы)" }
+              ]
+            }
+          },
+          {
+            roman: "II",
+            shortTab: "II. Состав фразеологизмов",
+            groupLabel: "Искажение состава фразеологизмов • 02:00",
+            title: "Видео 2 (02:00). Искажение состава фразеологизмов",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Здравствуйте. Продолжаем проект по фразеологии; автор — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: фразеология (искажение состава)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Восстановление нормативного состава по словарю"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "В этом фрагменте моей работы я сопоставлял искажённые фразы из текстов с нормативными словарными формами и проверял каждое слово в выражении.",
+                type: "work",
+                stats: [
+                  { k: "Анализ", v: "Словарь и тексты" },
+                  { k: "Ошибки", v: "Замены и смешение" },
+                  { k: "Проверка", v: "Задания для класса" }
+                ]
+              },
+              {
+                start: 42, end: 82,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:22)",
+                narration: "Первый пример. Исходный вариант: «В этом споре он тянул одеяло на себя и не уступал ни шагу». Частая ошибка в речи звучит так: «тянуть одеяло на свою сторону». Правильный вариант по словарю: «тянуть одеяло на себя». Объяснение: в устойчивом выражении нельзя менять слова на синонимы или добавлять лишние слова — состав фразеологизма закреплён нормой.",
+                type: "example",
+                wrong: "Частая ошибка в речи: «тянуть одеяло на свою сторону».",
+                right: "Верно по словарю: «тянуть одеяло на себя».",
+                explain: "В устойчивом выражении нельзя заменять слова на синонимы или добавлять лишние слова — состав закреплён нормой."
+              },
+              {
+                start: 82, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:22–01:45)",
+                narration: "Второй пример. Исходный вариант: «Его слова сыграли решающую роль в нашем решении». Если ученик пишет «сыграли решающее значение», это ошибка — смешение двух выражений: «играть роль» и «иметь значение». Верно: «сыграли решающую роль» или «имели решающее значение».",
+                type: "example",
+                wrong: "Ошибка смешения: «слова сыграли решающее значение».",
+                right: "Верно: «сыграли решающую роль» или «имели решающее значение».",
+                explain: "Смешение двух устойчивых сочетаний: «играть роль» и «иметь значение»."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Совет таков: берегите точный состав фразеологизма и не смешивайте два разных выражения в одно.",
+                type: "advice",
+                advice: "Берегите точный состав фразеологизма и не смешивайте два разных выражения в одно."
+              }
+            ],
+            quiz: [
+              {
+                q: "Где нет искажения состава фразеологизма?",
+                options: [
+                  "Работал не покладая своих рук.",
+                  "Добрались до дома с горем напополам.",
+                  "Это событие не заставило себя долго ждать."
+                ],
+                correct: 2,
+                explain: "«Не заставило себя долго ждать» — нормативный оборот; в остальных искажён состав."
+              },
+              {
+                q: "Выберите правильную форму фразеологизма:",
+                options: [
+                  "Скрипя сердцем",
+                  "Скрепя сердце",
+                  "Скрипя сердце"
+                ],
+                correct: 1,
+                explain: "Правильная форма — «скрепя сердце»."
+              },
+              {
+                q: "Какое слово входит в нормативный оборот «... себе цену»?",
+                options: [
+                  "Знать",
+                  "Понимать",
+                  "Видеть"
+                ],
+                correct: 0,
+                explain: "Устойчивое сочетание — «знать себе цену»."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 2, col: 1, answer: "РОЛЬ", clue: "Слово из сочетания «играть важную ...» (4 буквы)" },
+                { num: 2, dir: "down", row: 0, col: 3, answer: "СЕРДЦЕ", clue: "Скрепя ... — преодолевая сомнения (6 букв)" },
+                { num: 3, dir: "across", row: 5, col: 2, answer: "РУКИ", clue: "Не покладая ... — усердно трудясь (4 буквы)" },
+                { num: 4, dir: "across", row: 7, col: 1, answer: "КЛИН", clue: "... клином вышибают (4 буквы)" }
+              ]
+            }
+          },
+          {
+            roman: "III",
+            shortTab: "III. Уместность в контексте",
+            groupLabel: "Неуместное употребление в контексте • 02:00",
+            title: "Видео 3 (02:00). Неуместное употребление фразеологизмов в контексте",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Добрый день. Завершаем серию роликов по фразеологии; автор проекта — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: фразеология (неуместность в контексте)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Соотнесение выражения со смыслом и стилем речи"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "На этих кадрах моей работы видно, как я проверял фразеологизмы в конкретных предложениях и смотрел, подходит ли выражение к смыслу и стилю всей фразы.",
+                type: "work",
+                stats: [
+                  { k: "Контексты", v: "Ученические тексты" },
+                  { k: "Стиль", v: "Соответствие речи" },
+                  { k: "Памятка", v: "5 правил и примеры" }
+                ]
+              },
+              {
+                start: 42, end: 76,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:16)",
+                narration: "Первый пример. Исходный вариант: «На контрольной по математике он сел в лужу и получил отличный балл». Исправление: «На контрольной по математике он сел в лужу и получил двойку». Объяснение: выражение «сесть в лужу» означает попасть в неловкое положение, потерпеть неудачу, поэтому оно противоречит успешному результату.",
+                type: "example",
+                wrong: "«На контрольной по математике он сел в лужу и получил отличный балл».",
+                right: "«На контрольной по математике он сел в лужу и получил двойку».",
+                explain: "«Сесть в лужу» означает потерпеть неудачу — это противоречит успешному результату."
+              },
+              {
+                start: 76, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:16–01:45)",
+                narration: "Второй пример. Исходный вариант: «В официальном отчёте говорится, что отдел пашет как лошадь». Исправление: «В официальном отчёте говорится, что сотрудники работают с высокой нагрузкой». Объяснение: разговорный и сниженный фразеологизм «пахать как лошадь» неуместен в деловом или официальном тексте.",
+                type: "example",
+                wrong: "«В официальном отчёте говорится, что отдел пашет как лошадь».",
+                right: "«В официальном отчёте говорится, что сотрудники работают с высокой нагрузкой».",
+                explain: "Разговорный фразеологизм «пахать как лошадь» стилистически неуместен в официальном отчёте."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Мой совет: сверяйте фразеологизм с ситуацией и стилем речи — даже верное выражение звучит нелепо, если оно не подходит к контексту.",
+                type: "advice",
+                advice: "Сверяйте фразеологизм с ситуацией и стилем речи — даже верное выражение звучит нелепо, если оно не подходит к контексту."
+              }
+            ],
+            quiz: [
+              {
+                q: "В каком предложении есть лишний повтор смысла рядом с фразеологизмом?",
+                options: [
+                  "Он вернулся не солоно хлебавши.",
+                  "Они жили душа в душу, дружно и в полном согласии.",
+                  "Задача оказалась не по зубам."
+                ],
+                correct: 1,
+                explain: "«Жить душа в душу» уже означает дружное согласие, поэтому слова «дружно и в полном согласии» избыточны."
+              },
+              {
+                q: "Какой оборот имеет разговорную окраску и не подходит для строгого отчёта?",
+                options: [
+                  "Краеугольный камень",
+                  "Сесть в галошу",
+                  "На повестке дня"
+                ],
+                correct: 1,
+                explain: "«Сесть в галошу» — разговорное выражение, неуместное в деловом отчёте."
+              },
+              {
+                q: "Какой фразеологизм уместен в значении «очень мало»?",
+                options: [
+                  "Кот наплакал",
+                  "За тридевять земель",
+                  "Спустя рукава"
+                ],
+                correct: 0,
+                explain: "«Кот наплакал» означает «очень мало»."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 1, col: 1, answer: "СТИЛЬ", clue: "Характер речи, который важно учитывать в контексте (5 букв)" },
+                { num: 2, dir: "down", row: 0, col: 4, answer: "БАКЛУШИ", clue: "Бить ... — бездельничать (7 букв)" },
+                { num: 3, dir: "across", row: 4, col: 2, answer: "ДУША", clue: "Жить ... в душу — дружно (4 буквы)" },
+                { num: 4, dir: "across", row: 6, col: 2, answer: "КОТ", clue: "... наплакал — совсем мало (3 буквы)" }
+              ]
+            }
+          }
+        ],
+
+        sorTasks: [
+          {
+            type: "Понимание значения",
+            q: "В каком предложении фразеологизм употреблён в НЕВЕРНОМ значении?",
+            options: [
+              "В этой теме он чувствовал себя как рыба в воде.",
+              "Задача была лёгкой, поэтому мы зашли в тупик и быстро её решили.",
+              "Спортсмен тренировался до седьмого пота.",
+              "Новость прозвучала как гром среди ясного неба."
+            ],
+            correct: 1,
+            explain: "«Зайти в тупик» означает «оказаться в безвыходном положении», что противоречит «быстро решили»."
+          },
+          {
+            type: "Искажение состава",
+            q: "В каком варианте допущена ошибка в составе устойчивого выражения?",
+            options: [
+              "Оказать помощь",
+              "Принять участие",
+              "Уделить внимание",
+              "Поднять тост за победу"
+            ],
+            correct: 3,
+            explain: "Нормативно: «поднять бокал» или «произнести тост»."
+          },
+          {
+            type: "Искажение состава",
+            q: "Укажите правильную форму фразеологизма: «Держать ухо ...»",
+            options: [
+              "навостро",
+              "востро",
+              "остро",
+              "наострие"
+            ],
+            correct: 1,
+            explain: "Словарная форма — «держать ухо востро»."
+          },
+          {
+            type: "Неуместный контекст",
+            q: "Какая ошибка в предложении: «Ребята работали засучив рукава, не покладая сил и стараясь»?",
+            options: [
+              "Неверный падеж",
+              "Речевая избыточность рядом с фразеологизмом",
+              "Неверно выбран род"
+            ],
+            correct: 1,
+            explain: "«Засучив рукава» уже означает «усердно, старательно» — лишние пояснения перегружают фразу."
+          },
+          {
+            type: "Понимание значения",
+            q: "Что означает фразеологизм «остаться у разбитого корыта»?",
+            options: [
+              "Сломать посуду",
+              "Потерять всё, остаться ни с чем из-за чрезмерных притязаний",
+              "Начать новое дело"
+            ],
+            correct: 1,
+            explain: "Оборот означает остаться ни с чем, потерять достигнутое."
+          }
+        ],
+
+        memoRules: [
+          { num: 1, title: "Точное значение по словарю", rule: "Проверяйте значение фразеологизма по словарю, а не по отдельным словам.", example: "«Белая ворона» — выделяющийся человек; «засучив рукава» — усердно." },
+          { num: 2, title: "Неизменность состава", rule: "Не заменяйте слова внутри фразеологизма и не вставляйте лишние слова.", example: "Верно: «тянуть одеяло на себя» (не «на свою сторону»)." },
+          { num: 3, title: "Разграничение сочетаний", rule: "Не смешивайте два устойчивых оборота в одном сочетании.", example: "Верно: «сыграли решающую роль» или «имели решающее значение»." },
+          { num: 4, title: "Сохранение грамматической формы", rule: "Запоминайте устойчивые грамматические формы оборотов.", example: "Верно: «скрепя сердце» (не «скрипя сердцем»)." },
+          { num: 5, title: "Уместность в контексте", rule: "Учитывайте стиль речи и смысл ситуации в предложении.", example: "Верно: «в официальном отчёте сотрудники работают с высокой нагрузкой»." }
+        ]
+      },
+
+      wordformation: {
+        name: "Словообразование",
+        videos: [
+          {
+            roman: "I",
+            shortTab: "I. Производящее слово",
+            groupLabel: "Ошибки в выборе производящего слова • 02:00",
+            title: "Видео 1 (02:00). Ошибки в выборе производящего слова",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Приветствую вас! Это проект по русскому языку, тема — словообразование. Автор работы — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: словообразование (выбор производящего слова)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Проверка смысловой и формальной связи слов"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "В этом фрагменте работы мы сверили примеры из ученических тетрадей со словообразовательным словарём и выявили частые ошибки.",
+                type: "work",
+                stats: [
+                  { k: "Источники", v: "Учебник и словари" },
+                  { k: "Материалы", v: "6 примеров ошибок" },
+                  { k: "Проверка", v: "10+ одноклассников" }
+                ]
+              },
+              {
+                start: 42, end: 76,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:16)",
+                narration: "Первый пример. Исходный вариант: «писательский ← писать». Исправление: «писательский ← писатель». Объяснение: прилагательное «писательский» означает «относящийся к писателю» и образовано суффиксальным способом от существительного «писатель».",
+                type: "example",
+                wrong: "Ошибочно: писательский ← писать.",
+                right: "Верно: писательский ← писатель (суффиксальный способ, суффикс -ск-).",
+                explain: "Производящее слово — ближайшее по смыслу и форме: писать → писатель → писательский."
+              },
+              {
+                start: 76, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:16–01:45)",
+                narration: "Второй пример. Исходный вариант: «по-дружески ← друг». Исправление: «по-дружески ← дружеский». Объяснение: наречие образовано приставочно-суффиксальным способом от прилагательного «дружеский».",
+                type: "example",
+                wrong: "Ошибочно: по-дружески ← друг.",
+                right: "Верно: по-дружески ← дружеский (приставочно-суффиксальный: по- + -и).",
+                explain: "Ступени образования: друг → дружеский → по-дружески."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Совет: объясняйте значение производного слова через ближайшее родственное слово — так вы точно определите производящее слово.",
+                type: "advice",
+                advice: "Объясняйте значение слова через ближайшее родственное слово, чтобы верно определить производящее слово."
+              }
+            ],
+            quiz: [
+              {
+                q: "От какого слова образовано прилагательное «учительский»?",
+                options: ["Учить", "Учитель", "Учение"],
+                correct: 1,
+                explain: "«Учительский» — относящийся к учителю (суффикс -ск-)."
+              },
+              {
+                q: "Какое слово является производящим для существительного «приземление»?",
+                options: ["Земля", "Приземлиться", "Земной"],
+                correct: 1,
+                explain: "«Приземление» образовано от глагола «приземлиться»."
+              },
+              {
+                q: "От какого слова образовано «бессонница»?",
+                options: ["Сонный", "Сон", "Неспать"],
+                correct: 0,
+                explain: "Словообразовательная цепочка: сон → сонный → бессонница."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 1, col: 1, answer: "ОСНОВА", clue: "Часть слова без окончания (6 букв)" },
+                { num: 2, dir: "down", row: 0, col: 3, answer: "КОРЕНЬ", clue: "Общая часть родственных слов (6 букв)" },
+                { num: 3, dir: "across", row: 4, col: 2, answer: "УЧИТЕЛЬ", clue: "Производящее слово для «учительский» (7 букв)" },
+                { num: 4, dir: "across", row: 6, col: 1, answer: "СОН", clue: "Исходное слово для «сонный» (3 буквы)" }
+              ]
+            }
+          },
+          {
+            roman: "II",
+            shortTab: "II. Способы образования",
+            groupLabel: "Ошибки в определении способа образования • 02:00",
+            title: "Видео 2 (02:00). Ошибки в определении способа образования",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Здравствуйте. Продолжаем проект по словообразованию; автор — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: словообразование (способы образования)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Разграничение приставочного, приставочно-суффиксального и бессуффиксного способов"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "Во время работы над проектом мы проанализировали разборы слов и выделили типичные ошибки при определении способа словообразования.",
+                type: "work",
+                stats: [
+                  { k: "Разборы", v: "Ученические работы" },
+                  { k: "Способы", v: "Прист.-суфф. и др." },
+                  { k: "Проверка", v: "Задания для класса" }
+                ]
+              },
+              {
+                start: 42, end: 76,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:16)",
+                narration: "Первый пример. Исходный вариант: «подснежник образован приставочным способом от снежник». Исправление: «подснежник образован приставочно-суффиксальным способом от снег». Объяснение: слова «снежник» в этом значении нет — приставка под- и суффикс -ник присоединились одновременно.",
+                type: "example",
+                wrong: "Ошибочно: подснежник ← снежник (приставочный способ).",
+                right: "Верно: подснежник ← снег (приставочно-суффиксальный: под- + -ник).",
+                explain: "Одновременное присоединение приставки и суффикса к производящей основе."
+              },
+              {
+                start: 76, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:16–01:45)",
+                narration: "Второй пример. Исходный вариант: «взрыв образован приставочным способом от рвать». Исправление: «взрыв образован бессуффиксным способом от взорвать». Объяснение: от основы глагола «взорвать» отсечены суффиксы.",
+                type: "example",
+                wrong: "Ошибочно: взрыв ← рвать (приставочный способ).",
+                right: "Верно: взрыв ← взорвать (бессуффиксный способ).",
+                explain: "От основы глагола «взорвать» отсекаются суффиксы -о- и -ать."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Совет: проверяйте, существует ли в языке промежуточное слово, прежде чем называть способ образования.",
+                type: "advice",
+                advice: "Всегда проверяйте наличие промежуточного слова перед тем как назвать способ образования."
+              }
+            ],
+            quiz: [
+              {
+                q: "Каким способом образовано слово «переход» (от «переходить»)?",
+                options: ["Приставочным", "Бессуффиксным", "Сложением"],
+                correct: 1,
+                explain: "От глагола «переходить» отсекаются суффиксы — бессуффиксный способ."
+              },
+              {
+                q: "Укажите способ образования слова «подоконник» (от «окно»):",
+                options: ["Приставочный", "Приставочно-суффиксальный", "Суффиксальный"],
+                correct: 1,
+                explain: "Приставка под- и суффикс -ник присоединились к основе «окн-» одновременно."
+              },
+              {
+                q: "Каким способом образовано «столовая» (помещение для еды)?",
+                options: ["Переход из одной части речи в другую", "Приставочным", "Бессуффиксным"],
+                correct: 0,
+                explain: "Прилагательное перешло в существительное."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 1, col: 1, answer: "СУФФИКС", clue: "Морфема после корня (7 букв)" },
+                { num: 2, dir: "down", row: 0, col: 4, answer: "ВЗРЫВ", clue: "Существительное от «взорвать» (5 букв)" },
+                { num: 3, dir: "across", row: 4, col: 2, answer: "СНЕГ", clue: "Производящее слово для «подснежник» (4 буквы)" },
+                { num: 4, dir: "across", row: 6, col: 1, answer: "СЛОЖЕНИЕ", clue: "Способ образования слова «пароход» (8 букв)" }
+              ]
+            }
+          },
+          {
+            roman: "III",
+            shortTab: "III. Цепочки слов",
+            groupLabel: "Ошибки в словообразовательных цепочках • 02:00",
+            title: "Видео 3 (02:00). Ошибки в словообразовательных цепочках",
+            chapters: [
+              {
+                start: 0, end: 18,
+                label: "Сцена 1 из 5 • Тема и автор (00:00–00:18)",
+                narration: "Добрый день. Завершаем разбор темы словообразования; автор проекта — Акрамов Азим, ученик десятого «Ж» класса.",
+                type: "intro",
+                bullets: [
+                  "Тема проекта: словообразование (цепочки слов)",
+                  "Автор работы: Акрамов Азим, ученик 10 «Ж» класса",
+                  "Отличие словообразования от формообразования"
+                ]
+              },
+              {
+                start: 18, end: 42,
+                label: "Сцена 2 из 5 • Собственная работа (00:18–00:42)",
+                narration: "В этом фрагменте работы мы сравнили ответы до и после работы с памяткой и проверили последовательность звеньев в цепочках.",
+                type: "work",
+                stats: [
+                  { k: "Цепочки", v: "Последовательность" },
+                  { k: "Формы", v: "Не путать со словом" },
+                  { k: "Памятка", v: "5 правил и примеры" }
+                ]
+              },
+              {
+                start: 42, end: 76,
+                label: "Сцена 3 из 5 • Пример 1 (00:42–01:16)",
+                narration: "Первый пример. Исходный вариант: «старый → старость → состариться». Исправление: «старый → стареть → состариться». Объяснение: глагол «состариться» образован от глагола «стареть», а не от существительного «старость».",
+                type: "example",
+                wrong: "Ошибочно: старый → старость → состариться.",
+                right: "Верно: старый → стареть → состариться.",
+                explain: "На каждом шаге цепочки должно быть верное смысловое и словообразовательное звено."
+              },
+              {
+                start: 76, end: 105,
+                label: "Сцена 4 из 5 • Пример 2 (01:16–01:45)",
+                narration: "Второй пример. Исходный вариант: «читать → прочитать → прочитал». Исправление: «читать → прочитать → прочитанный». Объяснение: «прочитал» — форма прошедшего времени глагола, а не новое слово.",
+                type: "example",
+                wrong: "Ошибочно: читать → прочитать → прочитал.",
+                right: "Верно: читать → прочитать → прочитанный.",
+                explain: "Формы рода, числа, падежа и времени не входят в словообразовательную цепочку."
+              },
+              {
+                start: 105, end: 120,
+                label: "Сцена 5 из 5 • Совет (01:45–02:00)",
+                narration: "Совет: в словообразовательной цепочке каждое звено — новое слово, а не грамматическая форма слова.",
+                type: "advice",
+                advice: "Не включайте в словообразовательную цепочку формы слов (окончания падежей, прошедшее время)."
+              }
+            ],
+            quiz: [
+              {
+                q: "Какое слово пропущено: «сухой → ... → высушить»?",
+                options: ["Сухость", "Сушить", "Сухо"],
+                correct: 1,
+                explain: "«Высушить» образовано от глагола «сушить»."
+              },
+              {
+                q: "Какое слово является формой слова, а не новым словом?",
+                options: ["Лес", "Лесной", "Лесного"],
+                correct: 2,
+                explain: "«Лесного» — форма родительного падежа прилагательного «лесной»."
+              },
+              {
+                q: "Укажите верную цепочку для слова «по-зимнему»:",
+                options: ["Зима → зимний → по-зимнему", "Зима → по-зимнему", "Зимовать → зимний"],
+                correct: 0,
+                explain: "Сначала от «зима» образуется «зимний», затем «по-зимнему»."
+              }
+            ],
+            crossword: {
+              rows: 8, cols: 9,
+              words: [
+                { num: 1, dir: "across", row: 1, col: 1, answer: "ЦЕПОЧКА", clue: "Последовательный ряд однокоренных слов (7 букв)" },
+                { num: 2, dir: "down", row: 0, col: 3, answer: "ПОСТФИКС", clue: "Часть -ся / -сь в слове «состариться» (8 букв)" },
+                { num: 3, dir: "across", row: 4, col: 2, answer: "ЗИМНИЙ", clue: "Звено в цепочке: зима → ... → по-зимнему (6 букв)" },
+                { num: 4, dir: "across", row: 6, col: 1, answer: "ФОРМА", clue: "Грамматический вариант слова (5 букв)" }
+              ]
+            }
+          }
+        ],
+
+        sorTasks: [
+          {
+            type: "Выбор производящего слова",
+            q: "Укажите верное производящее слово для существительного «гордость»:",
+            options: ["Гордиться", "Гордый", "Горделивый", "Гордец"],
+            correct: 1,
+            explain: "«Гордость» образовано от прилагательного «гордый»."
+          },
+          {
+            type: "Способ образования",
+            q: "Каким способом образовано слово «бескрайний» (от «край»)?",
+            options: ["Приставочным", "Суффиксальным", "Приставочно-суффиксальным", "Бессуффиксным"],
+            correct: 2,
+            explain: "Приставка бес- и суффикс -н- присоединились одновременно."
+          },
+          {
+            type: "Словообразовательная цепочка",
+            q: "Какая цепочка слов построена правильно?",
+            options: [
+              "Белый → побелить → белизна",
+              "Смелый → смелость → осмелеть",
+              "Глухой → оглушить → оглушительный",
+              "Вода → водный → подводник"
+            ],
+            correct: 2,
+            explain: "Верная последовательность: глухой → оглушить → оглушительный."
+          },
+          {
+            type: "Отличие от формообразования",
+            q: "В каком ряду даны формы одного слова, а не однокоренные слова?",
+            options: [
+              "Свет, светить, светлый",
+              "Красивый, красивее, красивейший",
+              "Бег, бежать, бегун",
+              "Дом, домик, домашний"
+            ],
+            correct: 1,
+            explain: "Степени сравнения прилагательного — это формы одного слова."
+          },
+          {
+            type: "Способ образования",
+            q: "Определите способ образования слова «выход» (от «выходить»):",
+            options: ["Приставочный", "Суффиксальный", "Бессуффиксный", "Сложение"],
+            correct: 2,
+            explain: "От основы глагола отсекаются суффиксы — бессуффиксный способ."
+          }
+        ],
+
+        memoRules: [
+          { num: 1, title: "Ближайшее производящее слово", rule: "Находите ближайшее по смыслу и форме производящее слово.", example: "«Писательский» образовано от «писатель», а не от «писать»." },
+          { num: 2, title: "Ступенчатость цепочки", rule: "Не пропускайте промежуточные звенья в словообразовательной цепочке.", example: "«Зима → зимний → по-зимнему»." },
+          { num: 3, title: "Словообразование и формообразование", rule: "Отличайте образование нового слова от изменения формы слова.", example: "«Прочитал» или «лесного» — формы слова, не звенья цепочки." },
+          { num: 4, title: "Проверка промежуточного слова", rule: "Если промежуточного слова нет, способ приставочно-суффиксальный.", example: "«Подснежник» ← «снег» (приставка под- и суффикс -ник)." },
+          { num: 5, title: "Бессуффиксный способ", rule: "Учитывайте образование существительных отсечением суффиксов.", example: "«Взрыв» ← «взорвать»." }
+        ]
+      }
+    };
+
+    // =======================================================================
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И СТРОГОЕ УПРАВЛЕНИЕ АУДИОДОРОЖКАМИ
+    // =======================================================================
+    const STRICT_TRACK_ORDER = ['azim.mp3', 'laziz.mp3', 'aziz.mp3'];
+
+    const appState = {
+      topic: 'phraseology',
+      videoIdx: 0,
+      author: 'Акрамов Азим, ученик 10 «Ж» класса',
+      sec: 0,
+      playing: false,
+      timerId: null,
+      activeChapter: -1,
+      voiceOn: true,
+      cwWordIdx: 0,
+      cwGrid: {},
+      audioToken: 0
+    };
+
+    // Выделенный плеер для воспроизведения дорожки текущего видеоролика
+    const voicePlayer = new Audio();
+    voicePlayer.preload = 'auto';
+
+    // Возвращает имя MP3 строго по индексу видео: 0 -> azim.mp3, 1 -> laziz.mp3, 2 -> aziz.mp3
+    function resolveTrackByVideoIndex(idx) {
+      const safeIdx = idx === 0 || idx === 1 || idx === 2 ? idx : 0;
+      const customList = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS : null;
+      const candidate = customList && typeof customList[safeIdx] === 'string' && customList[safeIdx].trim()
+        ? customList[safeIdx].trim()
+        : STRICT_TRACK_ORDER[safeIdx];
+      return candidate;
+    }
+
+    // Полная остановка любого активного аудио и синтезатора речи
+    function stopAllVoiceOutput() {
+      appState.audioToken += 1;
+      try {
+        voicePlayer.pause();
+        voicePlayer.removeAttribute('src');
+        voicePlayer.load();
+      } catch (err) {
+        // Игнорируем ошибку сброса медиаэлемента
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (err) {
+          // Игнорируем ошибку остановки речевого синтезатора
+        }
+      }
+    }
+
+    // Резервное озвучивание текста текущей сцены, если MP3 недоступен
+    function fallbackSpeakNarration(text, token) {
+      if (!appState.voiceOn || !appState.playing) return;
+      if (token !== appState.audioToken) return;
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ru-RU';
+        utterance.rate = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Игнорируем ошибку синтеза речи в окружении без TTS
+      }
+    }
+
+    // Загружает и воспроизводит исключительно трек, соответствующий текущему appState.videoIdx
+    function syncAudioToActiveVideo(fromStart = false) {
+      const targetVideoIndex = appState.videoIdx;
+      const trackFile = resolveTrackByVideoIndex(targetVideoIndex);
+      stopAllVoiceOutput();
+
+      if (!appState.voiceOn || !appState.playing) return;
+
+      const currentToken = appState.audioToken;
+      const vidObj = CONTENT_DATA[appState.topic].videos[targetVideoIndex];
+      const chapObj = vidObj && vidObj.chapters
+        ? vidObj.chapters[Math.max(0, appState.activeChapter)]
+        : null;
+
+      let fallbackTriggered = false;
+      const triggerFallbackOnce = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        if (currentToken === appState.audioToken && appState.videoIdx === targetVideoIndex && appState.playing && appState.voiceOn) {
+          fallbackSpeakNarration(chapObj ? chapObj.narration : '', currentToken);
+        }
+      };
+
+      voicePlayer.src = trackFile;
+
+      const startPlaybackAtTime = () => {
+        if (currentToken !== appState.audioToken || appState.videoIdx !== targetVideoIndex || !appState.playing || !appState.voiceOn) {
+          return;
+        }
+        try {
+          if (fromStart) {
+            voicePlayer.currentTime = 0;
+          } else if (Number.isFinite(voicePlayer.duration) && voicePlayer.duration > 0) {
+            voicePlayer.currentTime = Math.min(appState.sec, Math.max(0, voicePlayer.duration - 0.1));
+          } else {
+            voicePlayer.currentTime = Math.max(0, appState.sec);
+          }
+        } catch (err) {
+          // Игнорируем ошибку позиционирования до полной готовности потока
+        }
+
+        try {
+          const playResult = voicePlayer.play();
+          if (playResult && typeof playResult.catch === 'function') {
+            playResult.catch(() => {
+              triggerFallbackOnce();
+            });
+          }
+        } catch (err) {
+          triggerFallbackOnce();
+        }
+      };
+
+      voicePlayer.addEventListener('error', triggerFallbackOnce, { once: true });
+
+      if (voicePlayer.readyState >= 1) {
+        startPlaybackAtTime();
+      } else {
+        voicePlayer.addEventListener('loadedmetadata', startPlaybackAtTime, { once: true });
+        try {
+          voicePlayer.load();
+        } catch (err) {
+          triggerFallbackOnce();
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initParticles('hero-particles', 14);
+      initParticles('divider-particles', 10);
+      applyUserVideosFromHooks();
+      switchTopic('phraseology');
+      document.addEventListener('keydown', handleCrosswordBackspace);
+    });
+
+    function initParticles(containerId, count) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const size = 3 + (i % 4) * 2;
+        const left = (i * 7 + 5) % 95;
+        const top = (i * 13 + 15) % 85;
+        const dur = 5 + (i % 5) * 2;
+        const delay = (i % 4) * 1.2;
+        const color = i % 2 === 0 ? 'rgba(197, 155, 39, 0.45)' : 'rgba(163, 34, 34, 0.45)';
+        html += `<span class="ambient-ember" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function applyUserVideosFromHooks() {
+      if (window.USER_BG_VIDEOS && window.USER_BG_VIDEOS.hero) {
+        const heroVid = document.getElementById('hero-bg-video');
+        heroVid.src = window.USER_BG_VIDEOS.hero;
+        heroVid.classList.remove('hidden');
+      }
+      if (window.USER_BG_VIDEOS && window.USER_BG_VIDEOS.divider) {
+        const divVid = document.getElementById('divider-bg-video');
+        divVid.src = window.USER_BG_VIDEOS.divider;
+        divVid.classList.remove('hidden');
+      }
+    }
+
+    function showToast(msg, variant = 'info') {
+      const box = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const palette = {
+        success: 'bg-emerald-950 text-[#F5EBDD] border-emerald-400',
+        error: 'bg-[#741414] text-[#F5EBDD] border-[#C59B27]',
+        info: 'bg-[#26170E] text-[#E5C158] border-[#C59B27]'
+      };
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold shadow-2xl fade-in ${palette[variant] || palette.info}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 250);
+      }, 2800);
+    }
+
+    function saveAuthorInfo(val) {
+      const clean = val.trim() || 'Акрамов Азим, ученик 10 «Ж» класса';
+      appState.author = clean;
+      document.getElementById('scene-author-credit').textContent = clean;
+      document.getElementById('footer-author-line').textContent = `${clean} • Русский язык (вариатив), СОР №2`;
+    }
+
+    function switchTopic(topic) {
+      stopVideoPlayback();
+      appState.topic = topic;
+
+      const btnPhr = document.getElementById('btn-topic-phraseology');
+      const btnWord = document.getElementById('btn-topic-wordformation');
+      if (topic === 'phraseology') {
+        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow';
+        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white';
+      } else {
+        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow';
+        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white';
+      }
+      document.getElementById('active-topic-heading').textContent = CONTENT_DATA[topic].name;
+      document.getElementById('memo-topic-title').textContent = CONTENT_DATA[topic].name;
+
+      renderVideoTabs();
+      selectVideo(0);
+      renderSorTasks();
+      renderMemoRules();
+    }
+
+    // =======================================================================
+    // ВКЛАДКИ И ПЛЕЕР ТРЁХ 2-МИНУТНЫХ ВИДЕОРОЛИКОВ
+    // =======================================================================
+    function renderVideoTabs() {
+      const videos = CONTENT_DATA[appState.topic].videos;
+      const box = document.getElementById('video-tabs-container');
+      box.innerHTML = videos.map((v, idx) => {
+        const active = idx === appState.videoIdx;
+        return `
+          <button onclick="selectVideo(${idx})"
+            class="text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-center gap-3.5 ${
+              active
+                ? 'bg-[#26170E] text-[#F5EBDD] border-[#C59B27] shadow-xl'
+                : 'bg-[#1C110A] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]/75'
+            }">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-ornate font-bold text-xl shrink-0 border ${
+              active ? 'bg-[#A32222] text-[#F5EBDD] border-[#C59B27]' : 'bg-[#26170E] text-[#E5C158] border-[#C59B27]/40'
+            }">
+              ${v.roman}
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-[#E5C158]' : 'text-[#C59B27]'}">
+                02:00 • Тест и кроссворд
+              </div>
+              <div class="font-display font-bold text-sm sm:text-base mt-0.5">
+                ${v.shortTab}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVideo(idx) {
+      stopVideoPlayback();
+      appState.videoIdx = idx;
+      appState.sec = 0;
+      appState.activeChapter = -1;
+
+      const vid = CONTENT_DATA[appState.topic].videos[idx];
+      document.getElementById('vid-group-label').textContent = vid.groupLabel;
+      document.getElementById('vid-title').textContent = vid.title;
+      document.getElementById('quiz-video-roman').textContent = vid.roman;
+      document.getElementById('cw-video-roman').textContent = vid.roman;
+
+      renderVideoTabs();
+      checkMainVideoOverride(idx);
+      renderSceneButtons();
+      renderVideoFrame(true);
+      renderMiniQuiz();
+      initCrossword();
+    }
+
+    function checkMainVideoOverride(idx) {
+      const customSrc = Array.isArray(window.USER_MAIN_VIDEOS) ? window.USER_MAIN_VIDEOS[idx] : null;
+      const customBox = document.getElementById('user-main-video-box');
+      const customEl = document.getElementById('user-main-video-el');
+      const animBox = document.getElementById('animated-video-box');
+
+      if (customSrc) {
+        customEl.src = customSrc;
+        customBox.classList.remove('hidden');
+        animBox.classList.add('hidden');
+      } else {
+        customEl.removeAttribute('src');
+        customBox.classList.add('hidden');
+        animBox.classList.remove('hidden');
+      }
+    }
+
+    function formatClock(sec) {
+      const s = Math.floor(sec);
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    function renderSceneButtons() {
+      const chapters = CONTENT_DATA[appState.topic].videos[appState.videoIdx].chapters;
+      const box = document.getElementById('anime-scene-buttons');
+      box.innerHTML = chapters.map((ch, i) => `
+        <button id="scene-btn-${i}" onclick="jumpToScene(${i})"
+          class="px-2 py-1 rounded text-[11px] font-bold border transition bg-[#26170E] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]">
+          Сцена ${i + 1}
+        </button>
+      `).join('');
+    }
+
+    function jumpToScene(i) {
+      const chapters = CONTENT_DATA[appState.topic].videos[appState.videoIdx].chapters;
+      appState.sec = chapters[i].start;
+      appState.activeChapter = -1;
+      renderVideoFrame(true);
+      if (appState.playing && appState.voiceOn) {
+        syncAudioToActiveVideo(false);
+      }
+    }
+
+    function seekVideoByClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      appState.sec = Math.floor(ratio * 120);
+      appState.activeChapter = -1;
+      renderVideoFrame(true);
+      if (appState.playing && appState.voiceOn) {
+        syncAudioToActiveVideo(false);
+      }
+    }
+
+    function toggleVideoPlay() {
+      if (appState.playing) {
+        stopVideoPlayback();
+      } else {
+        let fromBeginning = false;
+        if (appState.sec >= 120) {
+          appState.sec = 0;
+          appState.activeChapter = -1;
+          fromBeginning = true;
+        }
+        appState.playing = true;
+        document.getElementById('anime-play-label').textContent = 'Пауза';
+        renderVideoFrame(true);
+        syncAudioToActiveVideo(fromBeginning);
+
+        appState.timerId = setInterval(() => {
+          appState.sec += 1;
+          if (appState.sec >= 120) {
+            appState.sec = 120;
+            renderVideoFrame(false);
+            stopVideoPlayback();
+            showToast('Видеоролик (02:00) завершён. Переходите к тесту и кроссворду.', 'success');
+          } else {
+            renderVideoFrame(false);
+          }
+        }, 1000);
+      }
+    }
+
+    function stopVideoPlayback() {
+      appState.playing = false;
+      if (appState.timerId) {
+        clearInterval(appState.timerId);
+        appState.timerId = null;
+      }
+      stopAllVoiceOutput();
+      const label = document.getElementById('anime-play-label');
+      if (label) {
+        label.textContent = appState.sec > 0 && appState.sec < 120 ? 'Продолжить (02:00)' : 'Запустить видео (02:00)';
+      }
+    }
+
+    function toggleVoiceAudio() {
+      appState.voiceOn = !appState.voiceOn;
+      const lbl = document.getElementById('voice-label');
+      if (appState.voiceOn) {
+        lbl.textContent = 'Голос: ВКЛ';
+        if (appState.playing) {
+          syncAudioToActiveVideo(false);
+        }
+      } else {
+        lbl.textContent = 'Голос: ВЫКЛ';
+        stopAllVoiceOutput();
+      }
+    }
+
+    function renderVideoFrame(force) {
+      const chapters = CONTENT_DATA[appState.topic].videos[appState.videoIdx].chapters;
+      document.getElementById('anime-timer-display').textContent = `${formatClock(appState.sec)} / 02:00`;
+      document.getElementById('anime-progress-bar').style.width = `${(appState.sec / 120) * 100}%`;
+
+      let idx = chapters.findIndex(c => appState.sec >= c.start && appState.sec < c.end);
+      if (idx === -1) idx = chapters.length - 1;
+
+      if (force || idx !== appState.activeChapter) {
+        appState.activeChapter = idx;
+        const ch = chapters[idx];
+
+        document.getElementById('anime-chapter-label').textContent = ch.label;
+        document.getElementById('scene-top-title').textContent = ch.label;
+        document.getElementById('anime-subtitle-text').textContent = ch.narration;
+
+        chapters.forEach((_, i) => {
+          const btn = document.getElementById(`scene-btn-${i}`);
+          if (btn) {
+            btn.className = i === idx
+              ? 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#A32222] text-[#F5EBDD] border-[#C59B27]'
+              : 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#26170E] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]';
+          }
+        });
+
+        const bodyEl = document.getElementById('anime-scene-body');
+        if (ch.type === 'intro') {
+          bodyEl.innerHTML = `
+            <div class="space-y-3 fade-in scene-float">
+              <h4 class="font-display text-xl sm:text-2xl font-bold text-[#21130B]">${CONTENT_DATA[appState.topic].videos[appState.videoIdx].title}</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#2E1B11]">
+                ${ch.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold text-[#A32222]">•</span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        } else if (ch.type === 'work') {
+          bodyEl.innerHTML = `
+            <div class="space-y-4 fade-in scene-float">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Фрагмент работы над проектом</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${ch.stats.map(s => `
+                  <div class="bg-[#F6ECD6] border-2 border-[#8A6424] rounded-xl p-3.5 text-center">
+                    <div class="font-display font-bold text-base text-[#A32222]">${s.v}</div>
+                    <div class="text-xs font-semibold text-[#452B18] mt-1">${s.k}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (ch.type === 'example') {
+          bodyEl.innerHTML = `
+            <div class="space-y-3 fade-in scene-float">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-[#A32222]/10 border-2 border-[#A32222]">
+                  <div class="text-[11px] font-bold uppercase text-[#A32222] mb-1">Исходный вариант</div>
+                  <div class="text-xs sm:text-sm font-bold text-[#21130B]">${ch.wrong}</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-900/10 border-2 border-emerald-800">
+                  <div class="text-[11px] font-bold uppercase text-emerald-900 mb-1">Исправление</div>
+                  <div class="text-xs sm:text-sm font-bold text-[#21130B]">${ch.right}</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F6ECD6] border border-[#8A6424] text-xs sm:text-sm text-[#21130B]">
+                <span class="font-bold text-[#A32222]">Объяснение:</span> ${ch.explain}
+              </div>
+            </div>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="space-y-3 fade-in scene-float">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Совет по предупреждению ошибок</div>
+              <div class="p-4 rounded-xl bg-[#F6ECD6] border-2 border-[#8A6424] text-sm sm:text-base font-bold text-[#21130B] leading-relaxed">
+                ${ch.advice}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // =======================================================================
+    // МИНИ-ТЕСТ (3 ВОПРОСА) ПОСЛЕ КАЖДОГО ВИДЕО
+    // =======================================================================
+    function renderMiniQuiz() {
+      const quiz = CONTENT_DATA[appState.topic].videos[appState.videoIdx].quiz;
+      document.getElementById('quiz-score-badge').textContent = `0 / ${quiz.length}`;
+      const list = document.getElementById('mini-quiz-list');
+
+      list.innerHTML = quiz.map((item, qIdx) => `
+        <div class="space-y-2 pb-3 border-b border-[#8A6424]/30 last:border-none last:pb-0">
+          <div class="text-xs sm:text-sm font-bold text-[#21130B]">${qIdx + 1}. ${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-start gap-2 p-2 rounded-xl bg-[#F6ECD6] border border-[#8A6424]/50 hover:border-[#A32222] cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="mq_item_${qIdx}" value="${oIdx}" class="mt-0.5 accent-[#A32222]" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mq_exp_${qIdx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkMiniQuiz() {
+      const quiz = CONTENT_DATA[appState.topic].videos[appState.videoIdx].quiz;
+      let rightCount = 0;
+
+      quiz.forEach((item, qIdx) => {
+        const chosen = document.querySelector(`input[name="mq_item_${qIdx}"]:checked`);
+        const expEl = document.getElementById(`mq_exp_${qIdx}`);
+        expEl.classList.remove('hidden');
+
+        if (chosen && Number(chosen.value) === item.correct) {
+          rightCount++;
+          expEl.className = 'text-xs p-2.5 rounded-lg bg-emerald-900/15 border border-emerald-800 text-emerald-950 font-medium';
+          expEl.textContent = `Верно. ${item.explain}`;
+        } else {
+          expEl.className = 'text-xs p-2.5 rounded-lg bg-[#A32222]/15 border border-[#A32222] text-[#741414] font-medium';
+          expEl.textContent = `Неверно. Правильный ответ: «${item.options[item.correct]}». ${item.explain}`;
+        }
+      });
+
+      document.getElementById('quiz-score-badge').textContent = `${rightCount} / ${quiz.length}`;
+      showToast(`Тест проверен: ${rightCount} из ${quiz.length}`, rightCount === quiz.length ? 'success' : 'info');
+    }
+
+    // =======================================================================
+    // КРОССВОРД ПОСЛЕ КАЖДОГО ВИДЕО
+    // =======================================================================
+    function initCrossword() {
+      appState.cwGrid = {};
+      appState.cwWordIdx = 0;
+      renderCrossword();
+    }
+
+    function buildCwMap() {
+      const cw = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword;
+      const map = {};
+      cw.words.forEach((w, wIdx) => {
+        for (let i = 0; i < w.answer.length; i++) {
+          const r = w.dir === 'across' ? w.row : w.row + i;
+          const c = w.dir === 'across' ? w.col + i : w.col;
+          const key = `${r}_${c}`;
+          if (!map[key]) map[key] = { letter: w.answer[i], num: null, words: [] };
+          if (i === 0) map[key].num = w.num;
+          map[key].words.push(wIdx);
+        }
+      });
+      return map;
+    }
+
+    function renderCrossword() {
+      const cw = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword;
+      const map = buildCwMap();
+      const activeW = cw.words[appState.cwWordIdx];
+
+      document.getElementById('cw-active-clue').innerHTML =
+        `<span class="font-bold text-[#A32222]">${activeW.num} (${activeW.dir === 'across' ? 'по горизонтали' : 'по вертикали'}):</span> ${activeW.clue}`;
+
+      const grid = document.getElementById('crossword-grid');
+      grid.style.gridTemplateColumns = `repeat(${cw.cols}, minmax(0, 1fr))`;
+
+      let html = '';
+      for (let r = 0; r < cw.rows; r++) {
+        for (let c = 0; c < cw.cols; c++) {
+          const key = `${r}_${c}`;
+          const cell = map[key];
+          if (!cell) {
+            html += `<div class="cw-cell bg-[#B59C6D]/45 rounded"></div>`;
+          } else {
+            const hi = cell.words.includes(appState.cwWordIdx);
+            const val = appState.cwGrid[key] || '';
+            const badge = cell.num
+              ? `<span class="absolute top-0.5 left-1 text-[9px] font-bold text-[#A32222] leading-none pointer-events-none">${cell.num}</span>`
+              : '';
+            html += `
+              <div onclick="focusCwCell(${r}, ${c})"
+                   class="cw-cell relative rounded border-2 flex items-center justify-center bg-[#FAF3E3] ${hi ? 'border-[#A32222] bg-amber-100' : 'border-[#8A6424]'}">
+                ${badge}
+                <input id="cwi-${r}-${c}" type="text" maxlength="1" value="${val}"
+                       onfocus="focusCwCell(${r}, ${c})"
+                       oninput="typeCwLetter(event, ${r}, ${c})"
+                       class="cw-input text-[#21130B]" />
+              </div>
+            `;
+          }
+        }
+      }
+      grid.innerHTML = html;
+
+      document.getElementById('crossword-clues-list').innerHTML = cw.words.map((w, i) => `
+        <div onclick="pickCwWord(${i})"
+             class="p-2.5 rounded-xl border cursor-pointer transition ${
+               i === appState.cwWordIdx
+                 ? 'bg-[#F6ECD6] border-[#A32222] text-[#21130B] font-bold'
+                 : 'bg-[#EFE2C8]/70 border-[#8A6424]/45 text-[#3B2316] hover:bg-[#F6ECD6]'
+             }">
+          <span class="font-bold text-[#A32222]">${w.num}.</span>
+          <span class="text-[11px] uppercase font-bold text-[#6B4B19] mr-1">[${w.dir === 'across' ? 'гориз.' : 'верт.'}]</span>
+          <span>${w.clue}</span>
+        </div>
+      `).join('');
+    }
+
+    function pickCwWord(idx) {
+      appState.cwWordIdx = idx;
+      renderCrossword();
+      const w = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword.words[idx];
+      const inp = document.getElementById(`cwi-${w.row}-${w.col}`);
+      if (inp) inp.focus();
+    }
+
+    function focusCwCell(r, c) {
+      const map = buildCwMap();
+      const cell = map[`${r}_${c}`];
+      if (!cell) return;
+      if (!cell.words.includes(appState.cwWordIdx)) {
+        appState.cwWordIdx = cell.words[0];
+        renderCrossword();
+        const inp = document.getElementById(`cwi-${r}-${c}`);
+        if (inp) inp.focus();
+      }
+    }
+
+    function typeCwLetter(e, r, c) {
+      const letter = e.target.value.toUpperCase().replace(/[^А-ЯЁ]/g, '').slice(-1);
+      e.target.value = letter;
+      appState.cwGrid[`${r}_${c}`] = letter;
+
+      if (letter) {
+        const w = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword.words[appState.cwWordIdx];
+        const nr = w.dir === 'across' ? r : r + 1;
+        const nc = w.dir === 'across' ? c + 1 : c;
+        const next = document.getElementById(`cwi-${nr}-${nc}`);
+        if (next) next.focus();
+      }
+    }
+
+    function handleCrosswordBackspace(e) {
+      const active = document.activeElement;
+      if (!active || !active.id.startsWith('cwi-')) return;
+      const [, r, c] = active.id.split('-').map(Number);
+      if (e.key === 'Backspace' && !active.value) {
+        const w = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword.words[appState.cwWordIdx];
+        const pr = w.dir === 'across' ? r : r - 1;
+        const pc = w.dir === 'across' ? c - 1 : c;
+        const prev = document.getElementById(`cwi-${pr}-${pc}`);
+        if (prev) {
+          prev.focus();
+          prev.value = '';
+          delete appState.cwGrid[`${pr}_${pc}`];
+        }
+      }
+    }
+
+    function hintCrossword() {
+      const w = CONTENT_DATA[appState.topic].videos[appState.videoIdx].crossword.words[appState.cwWordIdx];
+      for (let i = 0; i < w.answer.length; i++) {
+        const r = w.dir === 'across' ? w.row : w.row + i;
+        const c = w.dir === 'across' ? w.col + i : w.col;
+        const key = `${r}_${c}`;
+        if ((appState.cwGrid[key] || '') !== w.answer[i]) {
+          appState.cwGrid[key] = w.answer[i];
+          renderCrossword();
+          showToast(`Открыта буква «${w.answer[i]}»`, 'info');
+          return;
+        }
+      }
+      showToast('Слово уже заполнено', 'success');
+    }
+
+    function checkCrossword() {
+      const map = buildCwMap();
+      let total = 0;
+      let ok = 0;
+      Object.keys(map).forEach(key => {
+        total++;
+        const [r, c] = key.split('_');
+        const inp = document.getElementById(`cwi-${r}-${c}`);
+        const wrap = inp ? inp.parentElement : null;
+        if ((appState.cwGrid[key] || '').toUpperCase() === map[key].letter) {
+          ok++;
+          if (wrap) {
+            wrap.classList.remove('border-[#A32222]', 'bg-rose-100');
+            wrap.classList.add('border-emerald-700', 'bg-emerald-100');
+          }
+        } else if (wrap) {
+          wrap.classList.remove('border-emerald-700', 'bg-emerald-100');
+          wrap.classList.add('border-[#A32222]', 'bg-rose-100');
+        }
+      });
+      showToast(`Кроссворд: верно ${ok} из ${total} букв`, ok === total ? 'success' : 'info');
+    }
+
+    // =======================================================================
+    // ТРЕНАЖЁР СОР НА 5 ЗАДАНИЙ
+    // =======================================================================
+    function renderSorTasks() {
+      const tasks = CONTENT_DATA[appState.topic].sorTasks;
+      document.getElementById('sor-result-box').classList.add('hidden');
+      document.getElementById('sor-questions-container').innerHTML = tasks.map((t, idx) => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#1C110A] border border-[#C59B27]/40 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#E5C158]">
+            Задание ${idx + 1} из 5 • ${t.type}
+          </div>
+          <div class="text-sm sm:text-base font-bold text-[#F5EBDD]">${t.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${t.options.map((opt, oIdx) => `
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#26170E] border border-[#C59B27]/30 hover:border-[#C59B27] cursor-pointer text-xs sm:text-sm text-[#E6D6BC]">
+                <input type="radio" name="sor_q_${idx}" value="${oIdx}" class="mt-0.5 accent-[#A32222]" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="sor_fb_${idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm"></div>
+        </div>
+      `).join('');
+    }
+
+    function submitSorTrainer() {
+      const tasks = CONTENT_DATA[appState.topic].sorTasks;
+      let score = 0;
+
+      tasks.forEach((t, idx) => {
+        const sel = document.querySelector(`input[name="sor_q_${idx}"]:checked`);
+        const fb = document.getElementById(`sor_fb_${idx}`);
+        fb.classList.remove('hidden');
+
+        if (sel && Number(sel.value) === t.correct) {
+          score++;
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-emerald-950/80 border border-emerald-500 text-emerald-100';
+          fb.textContent = `Верно. ${t.explain}`;
+        } else {
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-[#741414]/80 border border-[#C59B27] text-[#F5EBDD]';
+          fb.textContent = `Ошибка. Верный вариант: «${t.options[t.correct]}». ${t.explain}`;
+        }
+      });
+
+      const pct = Math.round((score / tasks.length) * 100);
+      document.getElementById('sor-result-box').classList.remove('hidden');
+      document.getElementById('sor-score-heading').textContent = `Результат: ${score} из ${tasks.length}`;
+      document.getElementById('sor-score-comment').textContent =
+        score >= 4 ? 'Отличный результат по всем трём видам ошибок.' : 'Повторите правила из памятки ниже и попробуйте снова.';
+      document.getElementById('sor-percent-pill').textContent = `${pct}%`;
+      showToast(`Тренажёр СОР: ${score} из 5 (${pct}%)`, score >= 4 ? 'success' : 'info');
+    }
+
+    function resetSorTrainer() {
+      renderSorTasks();
+      showToast('Ответы сброшены', 'info');
+    }
+
+    // =======================================================================
+    // ПАМЯТКА ИЗ 5 ПРАВИЛ И КОПИРОВАНИЕ
+    // =======================================================================
+    function renderMemoRules() {
+      const rules = CONTENT_DATA[appState.topic].memoRules;
+      document.getElementById('memo-rules-grid').innerHTML = rules.map(r => `
+        <div class="parchment-sheet rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Правило ${r.num}</div>
+          <h3 class="font-display font-bold text-base text-[#21130B]">${r.title}</h3>
+          <p class="lettrine text-xs sm:text-sm text-[#2E1B11] leading-relaxed">${r.rule}</p>
+          <div class="pt-2 border-t border-[#8A6424]/35 text-xs font-semibold text-[#6B4B19]">
+            Пример: ${r.example}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyMemoText() {
+      const topicObj = CONTENT_DATA[appState.topic];
+      const lines = [
+        `ПАМЯТКА (${topicObj.name.toUpperCase()}) — ${appState.author}`,
+        '',
+        ...topicObj.memoRules.map(r => `${r.num}. ${r.title}: ${r.rule} Пример: ${r.example}`)
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Памятка скопирована в буфер обмена', 'success');
+      } catch (err) {
+        showToast('Не удалось скопировать текст', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
