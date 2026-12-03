@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,600;0,700;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
   <script>
+    // Конфигурация цветов и шрифтов в стиле старого дуба, киновари и пергамента
     tailwind.config = {
       theme: {
         extend: {
@@ -36,7 +37,7 @@
   </script>
 
   <style>
-    /* Хмурый тёмно-коричневый фон в духе старого дуба и кожи */
+    /* Основной тёмно-коричневый фон в духе состаренного дерева и кожи */
     body {
       background-color: #120B07;
       background-image:
@@ -48,7 +49,7 @@
       overflow-x: hidden;
     }
 
-    /* Карточка в стиле состаренной кожи и тёмного дерева */
+    /* Тёмная панель проекта с золотой и киноварной окантовкой */
     .dark-scroll-panel {
       background: linear-gradient(165deg, rgba(38, 23, 14, 0.96) 0%, rgba(28, 17, 10, 0.98) 100%);
       border: 2px solid rgba(197, 155, 39, 0.55);
@@ -57,7 +58,7 @@
         0 14px 34px rgba(0, 0, 0, 0.65);
     }
 
-    /* Пергаментная вставка для разборов, тестов и памятки */
+    /* Пергаментная карточка для сцен разбора, тестов, кроссворда и памятки */
     .parchment-sheet {
       background: linear-gradient(180deg, #EFE2C8 0%, #DFCCA8 100%);
       color: #21130B;
@@ -67,7 +68,7 @@
         0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Буквица-инициал для абзацев и карточек */
+    /* Буквица-инициал в древнерусском стиле */
     .lettrine::first-letter {
       float: left;
       font-family: 'Cormorant Infant', serif;
@@ -80,7 +81,7 @@
       font-weight: 700;
     }
 
-    /* Анимации фоновых частиц, когда пользователь не подставил своё фоновое видео */
+    /* Анимация фоновых частиц при отсутствии пользовательского фонового видео */
     @keyframes driftEmber {
       0% { transform: translateY(16px) translateX(0px) scale(0.8); opacity: 0; }
       25% { opacity: 0.65; }
@@ -94,7 +95,6 @@
       animation: driftEmber linear infinite;
     }
 
-    /* Плавная анимация карточек внутри 2-минутных видеосцен */
     @keyframes scenePulse {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
@@ -111,7 +111,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Сетка кроссворда */
+    /* Ячейки сетки кроссворда */
     .cw-cell {
       width: 36px;
       height: 36px;
@@ -153,16 +153,12 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#C59B27] selection:text-[#120B07]">
 
-  <!-- Уведомления без смайликов -->
+  <!-- Контейнер уведомлений -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- СЛОТ ЗАДНЕГО ФОНА №1 (ШАПКА-ГЕРОЙ)                                     -->
-  <!-- Чтобы вставить своё видео на фон шапки:                              -->
-  <!-- 1) Укажите путь/URL к видеофайлу в window.USER_BG_VIDEOS.hero ниже   -->
-  <!-- 2) Либо добавьте <source src="ВАШЕ_ФОНоВОЕ_ВИДЕО.mp4" type="video/mp4"> -->
-  <!--    в элемент <video id="hero-bg-video">.                               -->
-  <!-- Пока видео не задано, работает анимация частиц.                     -->
+  <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.hero в блоке <script>. -->
   <!-- ===================================================================== -->
   <header class="relative overflow-hidden border-b-2 border-[#C59B27] bg-[#1C110A] shadow-2xl">
     <video id="hero-bg-video" autoplay muted loop playsinline
@@ -216,9 +212,7 @@
       </div>
 
       <!-- Вкладки выбора одного из 3 видеороликов -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="video-tabs-container">
-        <!-- Генерируется скриптом -->
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="video-tabs-container"></div>
 
       <!-- Рабочее окно выбранного двухминутного видеоролика -->
       <div class="dark-scroll-panel rounded-2xl overflow-hidden fade-in">
@@ -226,7 +220,7 @@
         <div class="bg-[#1C110A] px-5 sm:px-6 py-4 border-b border-[#C59B27]/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-[#E5C158]" id="vid-group-label">
-              Группа ошибок 1 • 02:00
+              Ошибки в понимании значения фразеологизмов • 02:00
             </div>
             <h2 id="vid-title" class="font-display text-lg sm:text-xl font-bold text-[#F5EBDD] mt-0.5">
               Название видеоролика
@@ -237,17 +231,8 @@
           </div>
         </div>
 
-        <!--
-          ====================================================================
-          СЛОТ ОСНОВНОГО ВИДЕО ДЛЯ КАЖДОГО ИЗ 3 РОЛИКОВ:
-          Чтобы подставить свой готовый видеофайл (MP4/WebM) в 1-й, 2-й или 3-й
-          плеер, укажите путь/URL в массиве window.USER_MAIN_VIDEOS = [url1, url2, url3]
-          в блоке <script> ниже. Если элемент равен null, отображается
-          анимированная видеосцена с синхронизированной озвучкой (02:00).
-          ====================================================================
-        -->
+        <!-- СЛОТ ОСНОВНОГО ВИДЕО ДЛЯ КАЖДОГО ИЗ 3 РОЛИКОВ: укажите пути в window.USER_MAIN_VIDEOS -->
         <div class="p-4 sm:p-6 bg-[#120B07]">
-          <!-- Плеер готового видеофайла (показывается, если задан window.USER_MAIN_VIDEOS[idx]) -->
           <div id="user-main-video-box" class="hidden max-w-4xl mx-auto">
             <video id="user-main-video-el" controls class="w-full max-h-[460px] rounded-xl bg-black border-2 border-[#C59B27] mx-auto shadow-2xl"></video>
           </div>
@@ -255,35 +240,29 @@
           <!-- Анимированный видеоплеер (02:00) с синхронизированной озвучкой -->
           <div id="animated-video-box" class="max-w-5xl mx-auto space-y-3">
             <div id="anime-stage" class="rounded-2xl border-2 border-[#C59B27]/70 bg-gradient-to-br from-[#26170E] via-[#1C110A] to-[#120B07] shadow-2xl overflow-hidden">
-              <!-- Верхняя строка состояния и таймера -->
               <div class="bg-black/55 px-4 py-2.5 border-b border-[#C59B27]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span id="anime-chapter-label" class="font-bold text-[#E5C158] uppercase tracking-wider">
-                  Сцена 1 из 5 • 00:00–00:15
+                  Сцена 1 из 5 • 00:00–00:18
                 </span>
                 <span id="anime-timer-display" class="font-mono font-bold bg-[#A32222] text-[#F5EBDD] px-2.5 py-0.5 rounded border border-[#C59B27]/50">
                   00:00 / 02:00
                 </span>
               </div>
 
-              <!-- Экран разбора сцены -->
               <div class="p-5 sm:p-7 min-h-[310px] flex flex-col justify-between bg-[#EFE2C8] text-[#21130B]">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#A32222] border-b border-[#8A6424]/35 pb-2">
-                  <span id="scene-top-title">Сцена 1 • Тема и зачин</span>
+                  <span id="scene-top-title">Сцена 1 • Тема и автор</span>
                   <span id="scene-author-credit" class="text-[#6B4B19]">Акрамов Азим, ученик 10 «Ж» класса</span>
                 </div>
 
-                <div id="anime-scene-body" class="my-auto py-4 fade-in">
-                  <!-- Контент сцены рендерится скриптом -->
-                </div>
+                <div id="anime-scene-body" class="my-auto py-4 fade-in"></div>
 
-                <!-- Текстовая дорожка / субтитры -->
                 <div class="bg-[#1C110A] text-[#F5EBDD] rounded-xl px-4 py-2.5 border border-[#C59B27] text-xs sm:text-sm leading-snug">
                   <span class="text-[#E5C158] font-bold mr-1.5">Текст ролика:</span>
                   <span id="anime-subtitle-text">Нажмите кнопку запуска для просмотра видеоролика (02:00).</span>
                 </div>
               </div>
 
-              <!-- Панель управления воспроизведением, озвучкой и сценами -->
               <div class="bg-[#120B07] px-4 py-3 border-t border-[#C59B27]/45 space-y-2.5">
                 <div class="relative w-full h-3 bg-[#26170E] rounded-full overflow-hidden cursor-pointer border border-[#8A6424]/60" onclick="seekVideoByClick(event)" title="Перемотка по шкале 00:00 — 02:00">
                   <div id="anime-progress-bar" class="h-full bg-gradient-to-r from-[#A32222] via-[#C59B27] to-[#E5C158] transition-all duration-200" style="width: 0%"></div>
@@ -302,7 +281,6 @@
                     </button>
                   </div>
 
-                  <!-- Переключатели сцен 2-минутного видео -->
                   <div class="flex flex-wrap items-center gap-1" id="anime-scene-buttons"></div>
                 </div>
               </div>
@@ -371,11 +349,7 @@
 
     <!-- ===================================================================== -->
     <!-- СЛОТ ЗАДНЕГО ФОНА №2 (РАЗДЕЛИТЕЛЬНАЯ СЕКЦИЯ)                          -->
-    <!-- Чтобы вставить своё видео на фон секции:                              -->
-    <!-- 1) Укажите путь/URL к видеофайлу в window.USER_BG_VIDEOS.divider ниже -->
-    <!-- 2) Либо добавьте <source src="ВАШЕ_ФОНоВОЕ_ВИДЕО.mp4" type="video/mp4"> -->
-    <!--    в элемент <video id="divider-bg-video">.                             -->
-    <!-- Пока видео не задано, работает анимация частиц.                     -->
+    <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.divider в скрипте.  -->
     <!-- ===================================================================== -->
     <section class="relative overflow-hidden rounded-2xl border-2 border-[#C59B27]/60 min-h-[140px] flex items-center justify-center text-center px-6 py-8 bg-[#1C110A] shadow-xl">
       <video id="divider-bg-video" autoplay muted loop playsinline
@@ -463,13 +437,10 @@
   <script>
     // =======================================================================
     // ХУКИ ДЛЯ ДОБАВЛЕНИЯ ВАШИХ ВИДЕОФАЙЛОВ
-    // 1) Фоновые видео: укажите путь/URL (например, 'bg-hero.mp4' и 'bg-section.mp4')
-    // 2) Основные 3 видеоролика: укажите пути/URL в массиве [видео1, видео2, видео3]
-    //    (например, ['video1.mp4', 'video2.mp4', 'video3.mp4'])
     // =======================================================================
     window.USER_BG_VIDEOS = {
-      hero: '',     // <-- Вставьте сюда ссылку на фоновое видео для шапки
-      divider: ''   // <-- Вставьте сюда ссылку на фоновое видео для разделительной секции
+      hero: '',     // <-- Фоновое видео для шапки (например, 'bg-hero.mp4')
+      divider: ''   // <-- Фоновое видео для разделительной секции (например, 'bg-section.mp4')
     };
 
     window.USER_MAIN_VIDEOS = [
@@ -479,17 +450,19 @@
     ];
 
     // =======================================================================
-    // НАСТРОЙКИ ОЗВУЧКИ (3 АУДИОДОРОЖКИ ДЛЯ РОЛИКОВ ПО ФРАЗЕОЛОГИИ)
-    // Замените пути в VOICE_AUDIO_TRACKS при необходимости на свои MP3-файлы.
+    // ЖЁСТКИЙ ПОРЯДОК АУДИОДОРОЖЕК:
+    // Индекс 0 (Видео 1) -> 'azim.mp3'
+    // Индекс 1 (Видео 2) -> 'aziz.mp3'
+    // Индекс 2 (Видео 3) -> 'azizz.mp3'
     // =======================================================================
-   window.VOICE_AUDIO_TRACKS = [
+    window.VOICE_AUDIO_TRACKS = [
       'azim.mp3',
       'aziz.mp3',
       'azizz.mp3'
     ];
 
     // =======================================================================
-    // ДАННЫЕ ПРОЕКТА ПО ДВУМ ТЕМАМ: ФРАЗЕОЛОГИЯ И СЛОВООБРАЗОВАНИЕ
+    // УЧЕБНЫЕ ДАННЫЕ ПО ТЕМАМ: ФРАЗЕОЛОГИЯ И СЛОВООБРАЗОВАНИЕ
     // =======================================================================
     const CONTENT_DATA = {
       phraseology: {
@@ -1171,7 +1144,7 @@
     };
 
     // =======================================================================
-    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И АУДИОПЛЕЕР ОЗВУЧКИ
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И УПРАВЛЕНИЕ АУДИОДОРОЖКАМИ
     // =======================================================================
     const appState = {
       topic: 'phraseology',
@@ -1183,33 +1156,113 @@
       activeChapter: -1,
       voiceOn: true,
       cwWordIdx: 0,
-      cwGrid: {}
+      cwGrid: {},
+      audioSessionToken: 0
     };
 
+    // Единственный экземпляр Audio для жёстко привязанного трека текущего ролика
     const voicePlayer = new Audio();
-    voicePlayer.preload = 'metadata';
+    voicePlayer.preload = 'auto';
+
+    // Возвращает точное имя файла для выбранного ролика: 0 -> azim.mp3, 1 -> aziz.mp3, 2 -> azizz.mp3
+    function getStrictTrackForVideo(videoIdx) {
+      const defaults = ['azim.mp3', 'aziz.mp3', 'azizz.mp3'];
+      const list = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS : defaults;
+      return list[videoIdx] || defaults[videoIdx] || defaults[0];
+    }
+
+    // Полная остановка и сброс текущего аудио и синтеза речи
+    function stopVoiceCompletely() {
+      appState.audioSessionToken += 1;
+      try {
+        voicePlayer.pause();
+        voicePlayer.currentTime = 0;
+      } catch (e) {
+        // Игнорируем ошибку сброса позиции до загрузки метаданных
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {
+          // Игнорируем ошибку синтезатора речи
+        }
+      }
+    }
+
+    // Резервный синтез речи через Web Speech API, если MP3 не загрузился или недоступен
+    function speakFallbackNarration(text, token) {
+      if (!appState.voiceOn || !appState.playing) return;
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+      if (token !== appState.audioSessionToken) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ru-RU';
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Игнорируем ошибки речевого движка
+      }
+    }
+
+    // Запуск аудиодорожки строго для текущего appState.videoIdx
+    function playStrictAudioForCurrentVideo(fromStart = false) {
+      stopVoiceCompletely();
+      if (!appState.voiceOn || !appState.playing) return;
+
+      const currentToken = appState.audioSessionToken;
+      const trackFile = getStrictTrackForVideo(appState.videoIdx);
+      const vidObj = CONTENT_DATA[appState.topic].videos[appState.videoIdx];
+      const currentChapter = vidObj.chapters[Math.max(0, appState.activeChapter)];
+
+      voicePlayer.src = trackFile;
+      voicePlayer.load();
+
+      const applySeekAndPlay = () => {
+        if (currentToken !== appState.audioSessionToken || !appState.playing || !appState.voiceOn) return;
+        try {
+          const targetTime = fromStart ? 0 : Math.min(appState.sec, isNaN(voicePlayer.duration) ? appState.sec : voicePlayer.duration);
+          voicePlayer.currentTime = Math.max(0, targetTime);
+        } catch (e) {
+          // Игнорируем ошибку установки времени до готовности потока
+        }
+
+        const playPromise = voicePlayer.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.catch(() => {
+            // Если локальный/внешний MP3 не открылся, запускаем резервную озвучку текста сцены
+            speakFallbackNarration(currentChapter.narration, currentToken);
+          });
+        }
+      };
+
+      voicePlayer.addEventListener('error', () => {
+        if (currentToken === appState.audioSessionToken && appState.playing && appState.voiceOn) {
+          speakFallbackNarration(currentChapter.narration, currentToken);
+        }
+      }, { once: true });
+
+      if (voicePlayer.readyState >= 1) {
+        applySeekAndPlay();
+      } else {
+        voicePlayer.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+        setTimeout(() => {
+          if (currentToken === appState.audioSessionToken && voicePlayer.paused && appState.playing && appState.voiceOn) {
+            applySeekAndPlay();
+          }
+        }, 350);
+      }
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       initParticles('hero-particles', 14);
       initParticles('divider-particles', 10);
       applyUserVideosFromHooks();
-      bindVoicePlayerEvents();
       switchTopic('phraseology');
       document.addEventListener('keydown', handleCrosswordBackspace);
     });
 
-    function bindVoicePlayerEvents() {
-      voicePlayer.addEventListener('ended', () => {
-        if (appState.playing && appState.sec < 120) {
-          // Если аудиодорожка закончилась раньше 02:00, таймер доводит шкалу до 02:00
-        }
-      });
-      voicePlayer.addEventListener('error', () => {
-        // Если локальный MP3-файл недоступен в среде предпросмотра, таймер ролика всё равно идёт ровно 120 сек
-      });
-    }
-
-    // Генерация плавающих частиц в фоновых слотах по умолчанию
     function initParticles(containerId, count) {
       const el = document.getElementById(containerId);
       if (!el) return;
@@ -1226,7 +1279,6 @@
       el.innerHTML = html;
     }
 
-    // Подключение пользовательских видео из window.USER_BG_VIDEOS и window.USER_MAIN_VIDEOS
     function applyUserVideosFromHooks() {
       if (window.USER_BG_VIDEOS && window.USER_BG_VIDEOS.hero) {
         const heroVid = document.getElementById('hero-bg-video');
@@ -1320,17 +1372,8 @@
       }).join('');
     }
 
-    function loadVoiceTrackForVideo(idx) {
-      const trackSrc = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS[idx] : '';
-      if (trackSrc) {
-        voicePlayer.src = trackSrc;
-        voicePlayer.currentTime = Math.min(appState.sec, voicePlayer.duration || appState.sec);
-      } else {
-        voicePlayer.removeAttribute('src');
-      }
-    }
-
     function selectVideo(idx) {
+      // Останавливаем предыдущий ролик и аудиодорожку до смены индекса
       stopVideoPlayback();
       appState.videoIdx = idx;
       appState.sec = 0;
@@ -1342,7 +1385,6 @@
       document.getElementById('quiz-video-roman').textContent = vid.roman;
       document.getElementById('cw-video-roman').textContent = vid.roman;
 
-      loadVoiceTrackForVideo(idx);
       renderVideoTabs();
       checkMainVideoOverride(idx);
       renderSceneButtons();
@@ -1390,10 +1432,10 @@
       const chapters = CONTENT_DATA[appState.topic].videos[appState.videoIdx].chapters;
       appState.sec = chapters[i].start;
       appState.activeChapter = -1;
-      if (voicePlayer.src) {
-        voicePlayer.currentTime = Math.min(appState.sec, isNaN(voicePlayer.duration) ? appState.sec : voicePlayer.duration);
-      }
       renderVideoFrame(true);
+      if (appState.playing && appState.voiceOn) {
+        playStrictAudioForCurrentVideo(false);
+      }
     }
 
     function seekVideoByClick(e) {
@@ -1401,31 +1443,26 @@
       const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       appState.sec = Math.floor(ratio * 120);
       appState.activeChapter = -1;
-      if (voicePlayer.src) {
-        voicePlayer.currentTime = Math.min(appState.sec, isNaN(voicePlayer.duration) ? appState.sec : voicePlayer.duration);
-      }
       renderVideoFrame(true);
-    }
-
-    function startVoiceIfEnabled() {
-      if (!appState.voiceOn || !voicePlayer.src) return;
-      voicePlayer.currentTime = Math.min(appState.sec, isNaN(voicePlayer.duration) ? appState.sec : voicePlayer.duration);
-      voicePlayer.play().catch(() => {});
+      if (appState.playing && appState.voiceOn) {
+        playStrictAudioForCurrentVideo(false);
+      }
     }
 
     function toggleVideoPlay() {
       if (appState.playing) {
         stopVideoPlayback();
       } else {
+        let startedFromZero = false;
         if (appState.sec >= 120) {
           appState.sec = 0;
           appState.activeChapter = -1;
-          if (voicePlayer.src) voicePlayer.currentTime = 0;
+          startedFromZero = true;
         }
         appState.playing = true;
         document.getElementById('anime-play-label').textContent = 'Пауза';
         renderVideoFrame(true);
-        startVoiceIfEnabled();
+        playStrictAudioForCurrentVideo(startedFromZero);
 
         appState.timerId = setInterval(() => {
           appState.sec += 1;
@@ -1447,7 +1484,7 @@
         clearInterval(appState.timerId);
         appState.timerId = null;
       }
-      voicePlayer.pause();
+      stopVoiceCompletely();
       const label = document.getElementById('anime-play-label');
       if (label) {
         label.textContent = appState.sec > 0 && appState.sec < 120 ? 'Продолжить (02:00)' : 'Запустить видео (02:00)';
@@ -1459,10 +1496,12 @@
       const lbl = document.getElementById('voice-label');
       if (appState.voiceOn) {
         lbl.textContent = 'Голос: ВКЛ';
-        if (appState.playing) startVoiceIfEnabled();
+        if (appState.playing) {
+          playStrictAudioForCurrentVideo(false);
+        }
       } else {
         lbl.textContent = 'Голос: ВЫКЛ';
-        voicePlayer.pause();
+        stopVoiceCompletely();
       }
     }
 
