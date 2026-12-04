@@ -528,7 +528,7 @@
 
   <!-- ===================================================================== -->
   <!-- КОМПАКТНЫЙ НОВОГОДНИЙ МУЗЫКАЛЬНЫЙ МИНИ-ПЛЕЕР (RIGHT BOTTOM CORNER)    -->
-  <!-- Проигрывает christmas.mp4 и newyear.mp4 из корня репозитория          -->
+  <!-- Проигрывает christmas.mp3 и newyear.mp3 из корня репозитория          -->
   <!-- ===================================================================== -->
   <aside id="holiday-music-widget" aria-label="Новогодний музыкальный плеер"
          class="fixed bottom-4 right-4 z-40 w-[290px] sm:w-[320px] rounded-2xl bg-[#0C231D]/95 backdrop-blur-md border-2 border-[#F59E0B] shadow-2xl overflow-hidden">
@@ -537,7 +537,6 @@
       <!-- Заголовок виджета и статус -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <!-- Иконка рождественского колокольчика / ёлки -->
           <div class="w-8 h-8 rounded-xl bg-[#B91C1C] border border-[#FCD34D] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#FCD34D]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2L4 12h4l-3 6h6v4h2v-4h6l-3-6h4L12 2z"/>
@@ -548,7 +547,7 @@
               Новогодняя музыка
             </div>
             <div id="holiday-track-name" class="text-xs font-bold text-[#F8FAFC] truncate">
-              Christmas (christmas.mp4)
+              Christmas (christmas.mp3)
             </div>
           </div>
         </div>
@@ -558,7 +557,7 @@
         </span>
       </div>
 
-      <!-- Переключатель между christmas.mp4 и newyear.mp4 -->
+      <!-- Переключатель между christmas.mp3 и newyear.mp3 -->
       <div class="grid grid-cols-2 gap-1.5 bg-[#081814] p-1 rounded-xl border border-[#F59E0B]/40">
         <button id="btn-track-christmas" onclick="selectHolidayTrack(0)"
                 class="py-1 px-2 rounded-lg text-[11px] font-bold transition bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/60">
@@ -588,8 +587,8 @@
       </div>
     </div>
 
-    <!-- Скрытый медиаэлемент для воспроизведения звуковой дорожки из christmas.mp4 / newyear.mp4 -->
-    <video id="holiday-media-player" playsinline loop preload="metadata" class="hidden"></video>
+    <!-- Стандартный аудиоэлемент для воспроизведения christmas.mp3 и newyear.mp3 -->
+    <audio id="holiday-media-player" loop preload="metadata" class="hidden"></audio>
   </aside>
 
   <script>
@@ -609,22 +608,22 @@
 
     // =======================================================================
     // СТРОГОЕ СООТВЕТСТВИЕ АУДИОДОРОЖЕК ВИДЕОРОЛИКАМ:
-    // Видео 1 (индекс 0) -> 'azim.mp3'
+    // Видео 1 (индекс 0) -> 'aziz.mp3'
     // Видео 2 (индекс 1) -> 'laziz.mp3'
-    // Видео 3 (индекс 2) -> 'aziz.mp3'
+    // Видео 3 (индекс 2) -> 'azim.mp3'
     // =======================================================================
     window.VOICE_AUDIO_TRACKS = [
-      'azim.mp3',
+      'aziz.mp3',
       'laziz.mp3',
-      'aziz.mp3'
+      'azim.mp3'
     ];
 
     // =======================================================================
     // НОВОГОДНИЕ ТРЕКИ В ПРАВОМ НИЖНЕМ УГЛУ
     // =======================================================================
     const HOLIDAY_TRACKS = [
-      { id: 'christmas', label: 'Christmas (christmas.mp4)', src: 'christmas.mp4' },
-      { id: 'newyear', label: 'New Year (newyear.mp4)', src: 'newyear.mp4' }
+      { id: 'christmas', label: 'Christmas (christmas.mp3)', src: 'christmas.mp3' },
+      { id: 'newyear', label: 'New Year (newyear.mp3)', src: 'newyear.mp3' }
     ];
 
     // =======================================================================
@@ -1312,7 +1311,7 @@
     // =======================================================================
     // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И СТРОГОЕ УПРАВЛЕНИЕ АУДИОДОРОЖКАМИ
     // =======================================================================
-    const STRICT_TRACK_ORDER = ['azim.mp3', 'laziz.mp3', 'aziz.mp3'];
+    const STRICT_TRACK_ORDER = ['aziz.mp3', 'laziz.mp3', 'azim.mp3'];
 
     const appState = {
       topic: 'phraseology',
@@ -1335,7 +1334,7 @@
     const voicePlayer = new Audio();
     voicePlayer.preload = 'auto';
 
-    // Возвращает имя MP3 строго по индексу видео: 0 -> azim.mp3, 1 -> laziz.mp3, 2 -> aziz.mp3
+    // Возвращает имя MP3 строго по индексу видео: 0 -> aziz.mp3, 1 -> laziz.mp3, 2 -> azim.mp3
     function resolveTrackByVideoIndex(idx) {
       const safeIdx = idx === 0 || idx === 1 || idx === 2 ? idx : 0;
       const customList = Array.isArray(window.VOICE_AUDIO_TRACKS) ? window.VOICE_AUDIO_TRACKS : null;
