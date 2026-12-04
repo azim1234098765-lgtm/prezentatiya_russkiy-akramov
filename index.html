@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Русский язык • 10 класс (СОР-2)</title>
+  <title>Русский язык • 10 класс (СОР-2) — Новогодний выпуск</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,600;0,700;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
   <script>
-    // Настройка цветовой палитры и шрифтов в духе старого дуба, киновари и пергамента
+    // Новогодняя и рождественская цветовая палитра: тёмная хвоя, рождественский красный, тёплое золото и морозный снег
     tailwind.config = {
       theme: {
         extend: {
@@ -20,16 +20,17 @@
             ornate: ['Cormorant Infant', 'serif'],
           },
           colors: {
-            oakDark: '#120B07',
-            oakMid: '#1C110A',
-            oakCard: '#26170E',
-            parchment: '#EADBC0',
-            parchmentSoft: '#D7C39F',
-            inkLight: '#F5EBDD',
-            inkDark: '#21130B',
-            cinnabar: '#A32222',
-            cinnabarDeep: '#741414',
-            dullGold: '#C59B27',
+            pineDark: '#081814',
+            pineMid: '#0C231D',
+            pineCard: '#112E26',
+            snowFrost: '#F8FAFC',
+            snowWarm: '#FEFCE8',
+            inkLight: '#F8FAFC',
+            inkDark: '#0F241D',
+            festiveRed: '#B91C1C',
+            festiveRedDeep: '#881337',
+            festiveGold: '#F59E0B',
+            festiveGoldLight: '#FCD34D',
           }
         }
       }
@@ -37,35 +38,52 @@
   </script>
 
   <style>
-    /* Основной тёмно-коричневый фон с мягким свечением киновари и золота */
+    /* Основной глубокий хвойно-ночной зимний фон с золотым и рождественским сиянием */
     body {
-      background-color: #120B07;
+      background-color: #081814;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(163, 34, 34, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 80% 35%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
-        repeating-linear-gradient(0deg, rgba(197, 155, 39, 0.025) 0px, rgba(197, 155, 39, 0.025) 1px, transparent 1px, transparent 5px);
-      color: #F5EBDD;
+        radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 18% 70%, rgba(16, 185, 129, 0.12) 0%, transparent 48%),
+        repeating-linear-gradient(0deg, rgba(252, 211, 77, 0.025) 0px, rgba(252, 211, 77, 0.025) 1px, transparent 1px, transparent 6px);
+      color: #F8FAFC;
       font-family: 'PT Serif', serif;
       overflow-x: hidden;
     }
 
-    /* Панель в стиле тёмного дерева и тиснёной кожи */
+    /* Тёмно-хвойная праздничная панель с золотым и рождественским кантом */
     .dark-scroll-panel {
-      background: linear-gradient(165deg, rgba(38, 23, 14, 0.96) 0%, rgba(28, 17, 10, 0.98) 100%);
-      border: 2px solid rgba(197, 155, 39, 0.55);
+      background: linear-gradient(165deg, rgba(17, 46, 38, 0.96) 0%, rgba(12, 35, 29, 0.98) 100%);
+      border: 2px solid rgba(252, 211, 77, 0.55);
       box-shadow:
-        inset 0 0 0 1px rgba(163, 34, 34, 0.35),
-        0 14px 34px rgba(0, 0, 0, 0.65);
+        inset 0 0 0 1px rgba(185, 28, 28, 0.35),
+        0 16px 38px rgba(0, 0, 0, 0.65);
     }
 
-    /* Пергаментная поверхность для карточек разбора, тестов, кроссворда и памятки */
+    /* Морозная снежная карточка для разборов, тестов, кроссворда и памятки */
     .parchment-sheet {
-      background: linear-gradient(180deg, #EFE2C8 0%, #DFCCA8 100%);
-      color: #21130B;
-      border: 2px solid #8A6424;
+      background: linear-gradient(180deg, #F8FAFC 0%, #FEFCE8 100%);
+      color: #0F241D;
+      border: 2px solid #D97706;
       box-shadow:
-        inset 0 0 0 2px rgba(250, 243, 227, 0.55),
-        0 8px 20px rgba(0, 0, 0, 0.45);
+        inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Леденцовая рождественская полоска-разделитель */
+    .candy-cane-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #B91C1C 0px,
+        #B91C1C 10px,
+        #F8FAFC 10px,
+        #F8FAFC 20px,
+        #15803D 20px,
+        #15803D 30px,
+        #FCD34D 30px,
+        #FCD34D 40px
+      );
     }
 
     /* Буквица-инициал для правил памятки */
@@ -77,15 +95,34 @@
       padding-top: 3px;
       padding-right: 7px;
       padding-bottom: 2px;
-      color: #A32222;
+      color: #B91C1C;
       font-weight: 700;
     }
 
-    /* Плавающие фоновые частицы при отсутствии пользовательского фонового видео */
+    /* Мерцание огоньков рождественской гирлянды */
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.15); }
+      50% { opacity: 0.45; transform: scale(0.88); filter: brightness(0.8); }
+    }
+    .garland-bulb {
+      animation: bulbTwinkle 1.8s ease-in-out infinite;
+    }
+
+    /* Лёгкое покачивание ёлочных игрушек */
+    @keyframes ornamentSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .ornament-swing {
+      transform-origin: top center;
+      animation: ornamentSwing 3.4s ease-in-out infinite;
+    }
+
+    /* Плавающие золотые искорки */
     @keyframes driftEmber {
       0% { transform: translateY(16px) translateX(0px) scale(0.8); opacity: 0; }
-      25% { opacity: 0.65; }
-      75% { opacity: 0.45; }
+      25% { opacity: 0.75; }
+      75% { opacity: 0.5; }
       100% { transform: translateY(-46px) translateX(14px) scale(1.15); opacity: 0; }
     }
     .ambient-ember {
@@ -144,54 +181,95 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #120B07;
+      background: #081814;
     }
     ::-webkit-scrollbar-thumb {
-      background: #8A6424;
+      background: #D97706;
       border-radius: 4px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#C59B27] selection:text-[#120B07]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#F59E0B] selection:text-[#081814]">
 
-  <!-- Контейнер всплывающих уведомлений -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Фоновый холст падающего мягкого снега -->
+  <canvas id="snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+  <!-- Контейнер всплывающих уведомлений (поднят выше новогоднего мини-плеера) -->
+  <div id="toast-container" class="fixed bottom-28 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- СЛОТ ЗАДНЕГО ФОНА №1 (ШАПКА-ГЕРОЙ)                                     -->
-  <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.hero в скрипте.     -->
+  <!-- СЛОТ ЗАДНЕГО ФОНА №1 (НОВОГОДНЯЯ ШАПКА-ГЕРОЙ С ГИРЛЯНДОЙ И ЕЛЬЮ)      -->
   <!-- ===================================================================== -->
-  <header class="relative overflow-hidden border-b-2 border-[#C59B27] bg-[#1C110A] shadow-2xl">
+  <header class="relative overflow-hidden border-b-2 border-[#F59E0B] bg-[#0C231D] shadow-2xl">
+    <!-- Леденцовая рождественская кайма сверху -->
+    <div class="candy-cane-bar w-full relative z-20"></div>
+
+    <!-- Мерцающая рождественская гирлянда с огоньками -->
+    <div id="christmas-garland" class="relative z-20 w-full overflow-hidden py-1.5 px-2 bg-[#081814]/80 border-b border-[#FCD34D]/25 flex items-center justify-around gap-1" aria-hidden="true"></div>
+
+    <!-- Декоративные еловые ветви и ёлочные шары по углам шапки -->
+    <svg class="hidden md:block absolute top-8 left-2 w-36 h-36 pointer-events-none z-10 opacity-90" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M5 10 C45 14, 85 28, 125 52" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22 14 L12 32 M38 18 L26 38 M56 23 L44 45 M76 30 L64 52 M96 38 L85 58" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28 14 L34 2 M48 20 L56 6 M70 27 L78 12 M92 36 L102 20" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="ornament-swing" style="transform-origin: 48px 32px;">
+        <line x1="48" y1="22" x2="48" y2="36" stroke="#FCD34D" stroke-width="1.5"/>
+        <circle cx="48" cy="48" r="12" fill="#B91C1C" stroke="#FCD34D" stroke-width="2"/>
+        <circle cx="44" cy="44" r="3" fill="#FCA5A5" opacity="0.7"/>
+      </g>
+      <g class="ornament-swing" style="transform-origin: 88px 46px; animation-delay: 0.9s;">
+        <line x1="88" y1="36" x2="88" y2="52" stroke="#FCD34D" stroke-width="1.5"/>
+        <circle cx="88" cy="63" r="10" fill="#F59E0B" stroke="#FEFCE8" stroke-width="2"/>
+        <circle cx="85" cy="60" r="2.5" fill="#FEF9C3" opacity="0.8"/>
+      </g>
+    </svg>
+
+    <svg class="hidden md:block absolute top-8 right-2 w-36 h-36 pointer-events-none z-10 opacity-90" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M135 10 C95 14, 55 28, 15 52" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+      <path d="M118 14 L128 32 M102 18 L114 38 M84 23 L96 45 M64 30 L76 52 M44 38 L55 58" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 14 L106 2 M92 20 L84 6 M70 27 L62 12 M48 36 L38 20" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="ornament-swing" style="transform-origin: 92px 32px; animation-delay: 0.4s;">
+        <line x1="92" y1="22" x2="92" y2="36" stroke="#FCD34D" stroke-width="1.5"/>
+        <circle cx="92" cy="48" r="12" fill="#B91C1C" stroke="#FCD34D" stroke-width="2"/>
+        <circle cx="88" cy="44" r="3" fill="#FCA5A5" opacity="0.7"/>
+      </g>
+      <g class="ornament-swing" style="transform-origin: 52px 46px; animation-delay: 1.3s;">
+        <line x1="52" y1="36" x2="52" y2="52" stroke="#FCD34D" stroke-width="1.5"/>
+        <polygon points="52,51 55,58 63,58 57,63 59,70 52,66 45,70 47,63 41,58 49,58" fill="#FCD34D" stroke="#B91C1C" stroke-width="1"/>
+      </g>
+    </svg>
+
     <video id="hero-bg-video" autoplay muted loop playsinline
            class="hidden absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none">
     </video>
     <div id="hero-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#120B07]/75 via-[#1C110A]/80 to-[#120B07]/95 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#081814]/70 via-[#0C231D]/75 to-[#081814]/95 pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       <!-- Верхняя панель: сведения об авторе и переключатель тем -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#C59B27]/30 pb-5">
-        <div class="space-y-1">
-          <div class="text-xs uppercase tracking-widest text-[#C59B27] font-bold">
-            Русский язык (вариатив) • 10 класс • СОР №2 • Проектная работа №1
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#FCD34D]/30 pb-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#FCD34D] font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/60">С Новым годом и Рождеством!</span>
+            <span>Русский язык (вариатив) • 10 класс • СОР №2 • Проектная работа №1</span>
           </div>
-          <div class="flex items-center bg-[#120B07]/90 border border-[#C59B27]/60 rounded-xl px-3 py-1.5 text-sm max-w-md">
-            <span class="text-[#C59B27] mr-2 text-xs font-bold shrink-0">Автор:</span>
+          <div class="flex items-center bg-[#081814]/90 border border-[#F59E0B]/70 rounded-xl px-3 py-1.5 text-sm max-w-md shadow-lg">
+            <span class="text-[#FCD34D] mr-2 text-xs font-bold shrink-0">Автор:</span>
             <input id="author-input" type="text" value="Акрамов Азим, ученик 10 «Ж» класса"
                    placeholder="Акрамов Азим, ученик 10 «Ж» класса"
-                   class="bg-transparent text-[#F5EBDD] placeholder-[#9E8767] focus:outline-none w-full text-xs sm:text-sm font-medium"
+                   class="bg-transparent text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none w-full text-xs sm:text-sm font-medium"
                    oninput="saveAuthorInfo(this.value)" />
           </div>
         </div>
 
         <!-- Переключатель тем -->
-        <div class="bg-[#120B07] p-1 rounded-xl border border-[#C59B27]/60 flex items-center shadow-inner self-start lg:self-auto" role="group">
+        <div class="bg-[#081814]/95 p-1.5 rounded-xl border border-[#F59E0B]/70 flex items-center shadow-lg self-start lg:self-auto" role="group">
           <button id="btn-topic-phraseology" onclick="switchTopic('phraseology')"
-            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow">
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/70 shadow">
             Фразеология
           </button>
           <button id="btn-topic-wordformation" onclick="switchTopic('wordformation')"
-            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white">
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#E2E8F0] hover:text-white">
             Словообразование
           </button>
         </div>
@@ -202,14 +280,23 @@
   <!-- ===================================================================== -->
   <!-- ОСНОВНОЕ СОДЕРЖИМОЕ                                                   -->
   <!-- ===================================================================== -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+  <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 pb-28">
 
     <!-- РАЗДЕЛ 1: ТРИ ВИДЕОРОЛИКА (02:00) + ТЕСТ И КРОССВОРД -->
     <section class="space-y-6">
-      <div class="border-b-2 border-[#C59B27]/50 pb-3">
-        <h1 id="active-topic-heading" class="font-display text-3xl sm:text-4xl font-bold text-[#F5EBDD] tracking-wide">
-          Фразеология
-        </h1>
+      <div class="border-b-2 border-[#F59E0B]/50 pb-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Рождественская звезда -->
+          <svg class="w-8 h-8 text-[#FCD34D] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 16.7 6 20l1.3-6.7-5-4.7 6.8-.9L12 1.5z"/>
+          </svg>
+          <h1 id="active-topic-heading" class="font-display text-3xl sm:text-4xl font-bold text-[#F8FAFC] tracking-wide">
+            Фразеология
+          </h1>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#112E26] text-[#FCD34D] border border-[#F59E0B]/60">
+          Зимний интерактивный практикум • 3 видеоразбора
+        </span>
       </div>
 
       <!-- Вкладки выбора одного из 3 видеороликов -->
@@ -218,65 +305,65 @@
       <!-- Рабочее окно выбранного двухминутного видеоролика -->
       <div class="dark-scroll-panel rounded-2xl overflow-hidden fade-in">
         <!-- Шапка видеоплеера -->
-        <div class="bg-[#1C110A] px-5 sm:px-6 py-4 border-b border-[#C59B27]/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="bg-[#0C231D] px-5 sm:px-6 py-4 border-b border-[#F59E0B]/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-[#E5C158]" id="vid-group-label">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#FCD34D]" id="vid-group-label">
               Ошибки в понимании значения фразеологизмов • 02:00
             </div>
-            <h2 id="vid-title" class="font-display text-lg sm:text-xl font-bold text-[#F5EBDD] mt-0.5">
+            <h2 id="vid-title" class="font-display text-lg sm:text-xl font-bold text-[#F8FAFC] mt-0.5">
               Название видеоролика
             </h2>
           </div>
-          <div class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#26170E] text-[#E5C158] border border-[#C59B27]/50 self-start md:self-auto">
+          <div class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#112E26] text-[#FCD34D] border border-[#F59E0B]/55 self-start md:self-auto">
             Хронометраж: 02:00 (120 сек)
           </div>
         </div>
 
-        <!-- СЛОТ ОСНОВНОГО ВИДЕО ДЛЯ КАЖДОГО ИЗ 3 РОЛИКОВ: укажите пути в window.USER_MAIN_VIDEOS -->
-        <div class="p-4 sm:p-6 bg-[#120B07]">
+        <!-- СЛОТ ОСНОВНОГО ВИДЕО ДЛЯ КАЖДОГО ИЗ 3 РОЛИКОВ -->
+        <div class="p-4 sm:p-6 bg-[#081814]">
           <div id="user-main-video-box" class="hidden max-w-4xl mx-auto">
-            <video id="user-main-video-el" controls class="w-full max-h-[460px] rounded-xl bg-black border-2 border-[#C59B27] mx-auto shadow-2xl"></video>
+            <video id="user-main-video-el" controls class="w-full max-h-[460px] rounded-xl bg-black border-2 border-[#F59E0B] mx-auto shadow-2xl"></video>
           </div>
 
           <!-- Анимированный видеоплеер (02:00) с синхронизированной озвучкой -->
           <div id="animated-video-box" class="max-w-5xl mx-auto space-y-3">
-            <div id="anime-stage" class="rounded-2xl border-2 border-[#C59B27]/70 bg-gradient-to-br from-[#26170E] via-[#1C110A] to-[#120B07] shadow-2xl overflow-hidden">
-              <div class="bg-black/55 px-4 py-2.5 border-b border-[#C59B27]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span id="anime-chapter-label" class="font-bold text-[#E5C158] uppercase tracking-wider">
+            <div id="anime-stage" class="rounded-2xl border-2 border-[#F59E0B]/75 bg-gradient-to-br from-[#112E26] via-[#0C231D] to-[#081814] shadow-2xl overflow-hidden">
+              <div class="bg-black/45 px-4 py-2.5 border-b border-[#FCD34D]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="anime-chapter-label" class="font-bold text-[#FCD34D] uppercase tracking-wider">
                   Сцена 1 из 5 • 00:00–00:18
                 </span>
-                <span id="anime-timer-display" class="font-mono font-bold bg-[#A32222] text-[#F5EBDD] px-2.5 py-0.5 rounded border border-[#C59B27]/50">
+                <span id="anime-timer-display" class="font-mono font-bold bg-[#B91C1C] text-[#F8FAFC] px-2.5 py-0.5 rounded border border-[#FCD34D]/60">
                   00:00 / 02:00
                 </span>
               </div>
 
-              <div class="p-5 sm:p-7 min-h-[310px] flex flex-col justify-between bg-[#EFE2C8] text-[#21130B]">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#A32222] border-b border-[#8A6424]/35 pb-2">
+              <div class="p-5 sm:p-7 min-h-[310px] flex flex-col justify-between bg-gradient-to-b from-[#F8FAFC] to-[#FEFCE8] text-[#0F241D]">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#B91C1C] border-b border-[#D97706]/35 pb-2">
                   <span id="scene-top-title">Сцена 1 • Тема и автор</span>
-                  <span id="scene-author-credit" class="text-[#6B4B19]">Акрамов Азим, ученик 10 «Ж» класса</span>
+                  <span id="scene-author-credit" class="text-[#15803D]">Акрамов Азим, ученик 10 «Ж» класса</span>
                 </div>
 
                 <div id="anime-scene-body" class="my-auto py-4 fade-in"></div>
 
-                <div class="bg-[#1C110A] text-[#F5EBDD] rounded-xl px-4 py-2.5 border border-[#C59B27] text-xs sm:text-sm leading-snug">
-                  <span class="text-[#E5C158] font-bold mr-1.5">Текст ролика:</span>
+                <div class="bg-[#0C231D] text-[#F8FAFC] rounded-xl px-4 py-2.5 border border-[#F59E0B] text-xs sm:text-sm leading-snug shadow">
+                  <span class="text-[#FCD34D] font-bold mr-1.5">Текст ролика:</span>
                   <span id="anime-subtitle-text">Нажмите кнопку запуска для просмотра видеоролика (02:00).</span>
                 </div>
               </div>
 
-              <div class="bg-[#120B07] px-4 py-3 border-t border-[#C59B27]/45 space-y-2.5">
-                <div class="relative w-full h-3 bg-[#26170E] rounded-full overflow-hidden cursor-pointer border border-[#8A6424]/60" onclick="seekVideoByClick(event)" title="Перемотка по шкале 00:00 — 02:00">
-                  <div id="anime-progress-bar" class="h-full bg-gradient-to-r from-[#A32222] via-[#C59B27] to-[#E5C158] transition-all duration-200" style="width: 0%"></div>
+              <div class="bg-[#081814] px-4 py-3 border-t border-[#F59E0B]/45 space-y-2.5">
+                <div class="relative w-full h-3 bg-[#112E26] rounded-full overflow-hidden cursor-pointer border border-[#D97706]/60" onclick="seekVideoByClick(event)" title="Перемотка по шкале 00:00 — 02:00">
+                  <div id="anime-progress-bar" class="h-full bg-gradient-to-r from-[#B91C1C] via-[#F59E0B] to-[#FCD34D] transition-all duration-200" style="width: 0%"></div>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button id="anime-play-btn" onclick="toggleVideoPlay()" class="px-4 py-1.5 rounded-lg bg-[#A32222] hover:bg-[#741414] border border-[#C59B27] text-[#F5EBDD] font-bold text-xs transition">
+                    <button id="anime-play-btn" onclick="toggleVideoPlay()" class="px-4 py-1.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] border border-[#FCD34D] text-[#F8FAFC] font-bold text-xs transition shadow">
                       <span id="anime-play-label">Запустить видео (02:00)</span>
                     </button>
 
                     <!-- Кнопка переключения озвучки -->
-                    <button id="voice-btn" onclick="toggleVoiceAudio()" class="px-3 py-1.5 rounded-lg bg-[#26170E] hover:bg-[#362014] border border-[#C59B27]/50 text-[#E5C158] font-bold text-xs flex items-center gap-1.5 transition">
+                    <button id="voice-btn" onclick="toggleVoiceAudio()" class="px-3 py-1.5 rounded-lg bg-[#112E26] hover:bg-[#163D32] border border-[#F59E0B]/60 text-[#FCD34D] font-bold text-xs flex items-center gap-1.5 transition">
                       <span>🎙</span>
                       <span id="voice-label">Голос: ВКЛ</span>
                     </button>
@@ -290,54 +377,55 @@
         </div>
 
         <!-- БЛОК ПОСЛЕ КАЖДОГО ВИДЕО: МИНИ-ТЕСТ (3 ВОПРОСА) И КРОССВОРД -->
-        <div class="p-6 sm:p-8 bg-[#1C110A] border-t border-[#C59B27]/45 space-y-6">
-          <div class="border-b border-[#C59B27]/30 pb-3">
-            <p class="font-display text-base sm:text-lg font-bold text-[#E5C158]">
+        <div class="p-6 sm:p-8 bg-[#0C231D] border-t border-[#F59E0B]/45 space-y-6">
+          <div class="border-b border-[#FCD34D]/30 pb-3 flex items-center justify-between flex-wrap gap-2">
+            <p class="font-display text-base sm:text-lg font-bold text-[#FCD34D]">
               После видео: мини-тест (3 вопроса) и интерактивный кроссворд
             </p>
+            <span class="text-xs text-[#A7F3D0] font-semibold">Проверьте знания сразу после просмотра</span>
           </div>
 
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <!-- Мини-тест из 3 вопросов -->
             <div class="xl:col-span-5 parchment-sheet rounded-2xl p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between border-b border-[#8A6424]/40 pb-2.5">
-                <h3 class="font-display font-bold text-base text-[#21130B]">
+              <div class="flex items-center justify-between border-b border-[#D97706]/40 pb-2.5">
+                <h3 class="font-display font-bold text-base text-[#0F241D]">
                   Тест к видео <span id="quiz-video-roman">I</span> (3 вопроса)
                 </h3>
-                <span id="quiz-score-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-[#26170E] text-[#E5C158]">
+                <span id="quiz-score-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-[#0C231D] text-[#FCD34D] border border-[#F59E0B]">
                   0 / 3
                 </span>
               </div>
 
               <div id="mini-quiz-list" class="space-y-4"></div>
 
-              <button onclick="checkMiniQuiz()" class="w-full py-2.5 px-4 rounded-xl bg-[#A32222] hover:bg-[#741414] border border-[#21130B] text-[#F5EBDD] font-bold text-xs sm:text-sm transition">
+              <button onclick="checkMiniQuiz()" class="w-full py-2.5 px-4 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] border border-[#0F241D] text-[#F8FAFC] font-bold text-xs sm:text-sm transition shadow">
                 Проверить тест
               </button>
             </div>
 
             <!-- Интерактивный кроссворд -->
             <div class="xl:col-span-7 parchment-sheet rounded-2xl p-5 sm:p-6 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#8A6424]/40 pb-2.5">
-                <h3 class="font-display font-bold text-base text-[#21130B]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D97706]/40 pb-2.5">
+                <h3 class="font-display font-bold text-base text-[#0F241D]">
                   Кроссворд к видео <span id="cw-video-roman">I</span>
                 </h3>
                 <div class="flex items-center gap-2">
-                  <button onclick="hintCrossword()" class="px-3 py-1.5 rounded-lg bg-[#DFCCA8] hover:bg-[#CDB382] text-[#21130B] border border-[#8A6424] text-xs font-bold transition">
+                  <button onclick="hintCrossword()" class="px-3 py-1.5 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#0F241D] border border-[#D97706] text-xs font-bold transition">
                     Подсказка
                   </button>
-                  <button onclick="checkCrossword()" class="px-3.5 py-1.5 rounded-lg bg-[#26170E] hover:bg-[#3B2316] text-[#E5C158] border border-[#8A6424] text-xs font-bold transition">
+                  <button onclick="checkCrossword()" class="px-3.5 py-1.5 rounded-lg bg-[#0C231D] hover:bg-[#112E26] text-[#FCD34D] border border-[#D97706] text-xs font-bold transition">
                     Проверить кроссворд
                   </button>
                 </div>
               </div>
 
-              <div id="cw-active-clue" class="bg-[#F6ECD6] border border-[#8A6424] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#21130B] font-medium">
+              <div id="cw-active-clue" class="bg-[#FFFBEB] border border-[#D97706] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#0F241D] font-medium">
                 Выберите слово в сетке или в списке вопросов
               </div>
 
               <div class="flex flex-col lg:flex-row gap-5 items-center lg:items-start">
-                <div class="overflow-x-auto max-w-full p-2.5 bg-[#CBB284] rounded-xl border-2 border-[#8A6424] shrink-0">
+                <div class="overflow-x-auto max-w-full p-2.5 bg-[#D1FAE5] rounded-xl border-2 border-[#15803D] shrink-0">
                   <div id="crossword-grid" class="grid gap-1 mx-auto"></div>
                 </div>
                 <div id="crossword-clues-list" class="space-y-2 text-xs sm:text-sm w-full"></div>
@@ -349,43 +437,46 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- СЛОТ ЗАДНЕГО ФОНА №2 (РАЗДЕЛИТЕЛЬНАЯ СЕКЦИЯ)                          -->
-    <!-- Укажите путь/URL к видео в window.USER_BG_VIDEOS.divider в скрипте.  -->
+    <!-- СЛОТ ЗАДНЕГО ФОНА №2 (НОВОГОДНЯЯ РАЗДЕЛИТЕЛЬНАЯ СЕКЦИЯ)               -->
     <!-- ===================================================================== -->
-    <section class="relative overflow-hidden rounded-2xl border-2 border-[#C59B27]/60 min-h-[140px] flex items-center justify-center text-center px-6 py-8 bg-[#1C110A] shadow-xl">
+    <section class="relative overflow-hidden rounded-2xl border-2 border-[#F59E0B]/70 min-h-[150px] flex items-center justify-center text-center px-6 py-8 bg-[#0C231D] shadow-xl">
+      <div class="candy-cane-bar absolute top-0 left-0 right-0 z-10"></div>
       <video id="divider-bg-video" autoplay muted loop playsinline
              class="hidden absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none">
       </video>
       <div id="divider-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-      <div class="absolute inset-0 bg-[#120B07]/70 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[#081814]/65 pointer-events-none"></div>
 
-      <div class="relative z-10 space-y-1">
-        <div class="text-xs uppercase tracking-widest text-[#C59B27] font-bold">Фон секции</div>
-        <div class="font-display text-lg sm:text-2xl font-bold text-[#F5EBDD]">
+      <div class="relative z-10 space-y-2 max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#FCD34D] font-bold">
+          <span>Зимняя мудрость словесности</span>
+        </div>
+        <div class="font-display text-lg sm:text-2xl font-bold text-[#F8FAFC]">
           Точное слово и выверенная форма сохраняют смысл высказывания
         </div>
       </div>
+      <div class="candy-cane-bar absolute bottom-0 left-0 right-0 z-10"></div>
     </section>
 
     <!-- ===================================================================== -->
     <!-- ТРЕНАЖЁР СОР НА 5 ЗАДАНИЙ                                             -->
     <!-- ===================================================================== -->
     <section class="dark-scroll-panel rounded-2xl p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C59B27]/35 pb-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#FCD34D]/35 pb-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-[#E5C158]">
+          <div class="text-xs font-bold uppercase tracking-widest text-[#FCD34D]">
             Итоговый тренажёр (5 заданий)
           </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F5EBDD] mt-0.5">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC] mt-0.5">
             Тренажёр СОР по всем трём видам ошибок
           </h2>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <button onclick="resetSorTrainer()" class="px-4 py-2.5 rounded-xl bg-[#1C110A] hover:bg-[#2E1B11] text-[#E6D6BC] border border-[#C59B27]/50 text-xs sm:text-sm font-bold transition">
+          <button onclick="resetSorTrainer()" class="px-4 py-2.5 rounded-xl bg-[#081814] hover:bg-[#112E26] text-[#E2E8F0] border border-[#F59E0B]/55 text-xs sm:text-sm font-bold transition">
             Сбросить ответы
           </button>
-          <button onclick="submitSorTrainer()" class="px-5 py-2.5 rounded-xl bg-[#A32222] hover:bg-[#741414] text-[#F5EBDD] border border-[#C59B27] text-xs sm:text-sm font-bold transition">
+          <button onclick="submitSorTrainer()" class="px-5 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-[#F8FAFC] border border-[#FCD34D] text-xs sm:text-sm font-bold transition shadow">
             Проверить 5 заданий
           </button>
         </div>
@@ -395,10 +486,10 @@
 
       <div id="sor-result-box" class="hidden parchment-sheet rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <div id="sor-score-heading" class="font-display text-xl font-bold text-[#21130B]">Результат: 0 из 5</div>
-          <p id="sor-score-comment" class="text-xs sm:text-sm text-[#452B18] mt-1"></p>
+          <div id="sor-score-heading" class="font-display text-xl font-bold text-[#0F241D]">Результат: 0 из 5</div>
+          <p id="sor-score-comment" class="text-xs sm:text-sm text-[#1E3A2F] mt-1"></p>
         </div>
-        <div id="sor-percent-pill" class="font-display text-2xl font-bold px-5 py-2.5 rounded-xl bg-[#A32222] text-[#F5EBDD] border border-[#21130B]">
+        <div id="sor-percent-pill" class="font-display text-2xl font-bold px-5 py-2.5 rounded-xl bg-[#B91C1C] text-[#F8FAFC] border border-[#0F241D]">
           0%
         </div>
       </div>
@@ -408,17 +499,17 @@
     <!-- ПАМЯТКА ИЗ 5 ПРАВИЛ                                                  -->
     <!-- ===================================================================== -->
     <section class="dark-scroll-panel rounded-2xl p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C59B27]/35 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#FCD34D]/35 pb-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-[#E5C158]">
+          <div class="text-xs font-bold uppercase tracking-widest text-[#FCD34D]">
             Учебная памятка (5 правил)
           </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F5EBDD] mt-0.5">
-            Памятка по теме: <span id="memo-topic-title" class="text-[#E5C158]">Фразеология</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC] mt-0.5">
+            Памятка по теме: <span id="memo-topic-title" class="text-[#FCD34D]">Фразеология</span>
           </h2>
         </div>
 
-        <button onclick="copyMemoText()" class="px-4 py-2.5 rounded-xl bg-[#A32222] hover:bg-[#741414] border border-[#C59B27] text-[#F5EBDD] text-xs sm:text-sm font-bold transition self-start sm:self-auto">
+        <button onclick="copyMemoText()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] border border-[#FCD34D] text-[#F8FAFC] text-xs sm:text-sm font-bold transition self-start sm:self-auto shadow">
           Скопировать памятку
         </button>
       </div>
@@ -428,20 +519,86 @@
 
   </main>
 
-  <footer class="bg-[#120B07] border-t-2 border-[#C59B27]/50 py-6 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C8B28E]">
+  <footer class="relative z-10 bg-[#081814] border-t-2 border-[#F59E0B]/55 py-6 mt-10 pb-24 sm:pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#CBD5E1]">
       <div id="footer-author-line">Акрамов Азим, ученик 10 «Ж» класса • Русский язык (вариатив), СОР №2</div>
-      <div class="font-ornate italic text-sm text-[#E5C158]">Проект 10 «Ж» класса</div>
+      <div class="font-ornate italic text-sm text-[#FCD34D]">С Новым годом! Проект 10 «Ж» класса</div>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- КОМПАКТНЫЙ НОВОГОДНИЙ МУЗЫКАЛЬНЫЙ МИНИ-ПЛЕЕР (RIGHT BOTTOM CORNER)    -->
+  <!-- Проигрывает christmas.mp4 и newyear.mp4 из корня репозитория          -->
+  <!-- ===================================================================== -->
+  <aside id="holiday-music-widget" aria-label="Новогодний музыкальный плеер"
+         class="fixed bottom-4 right-4 z-40 w-[290px] sm:w-[320px] rounded-2xl bg-[#0C231D]/95 backdrop-blur-md border-2 border-[#F59E0B] shadow-2xl overflow-hidden">
+    <div class="candy-cane-bar w-full"></div>
+    <div class="p-3 space-y-2.5">
+      <!-- Заголовок виджета и статус -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Иконка рождественского колокольчика / ёлки -->
+          <div class="w-8 h-8 rounded-xl bg-[#B91C1C] border border-[#FCD34D] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-[#FCD34D]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L4 12h4l-3 6h6v4h2v-4h6l-3-6h4L12 2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-[#FCD34D]">
+              Новогодняя музыка
+            </div>
+            <div id="holiday-track-name" class="text-xs font-bold text-[#F8FAFC] truncate">
+              Christmas (christmas.mp4)
+            </div>
+          </div>
+        </div>
+
+        <span id="holiday-status-dot" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#112E26] text-[#94A3B8] border border-[#F59E0B]/40 shrink-0">
+          Пауза
+        </span>
+      </div>
+
+      <!-- Переключатель между christmas.mp4 и newyear.mp4 -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#081814] p-1 rounded-xl border border-[#F59E0B]/40">
+        <button id="btn-track-christmas" onclick="selectHolidayTrack(0)"
+                class="py-1 px-2 rounded-lg text-[11px] font-bold transition bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/60">
+          Christmas
+        </button>
+        <button id="btn-track-newyear" onclick="selectHolidayTrack(1)"
+                class="py-1 px-2 rounded-lg text-[11px] font-bold transition text-[#CBD5E1] hover:text-white">
+          New Year
+        </button>
+      </div>
+
+      <!-- Кнопка Play/Pause и регулятор громкости -->
+      <div class="flex items-center gap-2.5">
+        <button id="holiday-play-btn" onclick="toggleHolidayMusic()"
+                class="px-3 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#081814] font-bold text-xs transition shrink-0 shadow">
+          <span id="holiday-play-label">Включить</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 flex-grow">
+          <span class="text-[10px] font-bold text-[#FCD34D] shrink-0">Громк.</span>
+          <input id="holiday-volume-slider" type="range" min="0" max="1" step="0.05" value="0.25"
+                 oninput="changeHolidayVolume(this.value)"
+                 aria-label="Громкость новогодней музыки"
+                 class="w-full accent-[#F59E0B] cursor-pointer h-1.5 bg-[#112E26] rounded-lg" />
+          <span id="holiday-volume-pct" class="text-[10px] font-mono font-bold text-[#E2E8F0] w-7 text-right shrink-0">25%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Скрытый медиаэлемент для воспроизведения звуковой дорожки из christmas.mp4 / newyear.mp4 -->
+    <video id="holiday-media-player" playsinline loop preload="metadata" class="hidden"></video>
+  </aside>
 
   <script>
     // =======================================================================
     // ХУКИ ДЛЯ ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЬСКИХ ВИДЕОФАЙЛОВ
     // =======================================================================
     window.USER_BG_VIDEOS = {
-      hero: '',     // <-- Фоновое видео для шапки (например, 'bg-hero.mp4')
-      divider: ''   // <-- Фоновое видео для разделительной секции (например, 'bg-section.mp4')
+      hero: '',     // <-- Фоновое видео для шапки (необязательно)
+      divider: ''   // <-- Фоновое видео для разделительной секции (необязательно)
     };
 
     window.USER_MAIN_VIDEOS = [
@@ -457,9 +614,17 @@
     // Видео 3 (индекс 2) -> 'aziz.mp3'
     // =======================================================================
     window.VOICE_AUDIO_TRACKS = [
-      'aziz.mp3',
+      'azim.mp3',
       'laziz.mp3',
-      'azim.mp3'
+      'aziz.mp3'
+    ];
+
+    // =======================================================================
+    // НОВОГОДНИЕ ТРЕКИ В ПРАВОМ НИЖНЕМ УГЛУ
+    // =======================================================================
+    const HOLIDAY_TRACKS = [
+      { id: 'christmas', label: 'Christmas (christmas.mp4)', src: 'christmas.mp4' },
+      { id: 'newyear', label: 'New Year (newyear.mp4)', src: 'newyear.mp4' }
     ];
 
     // =======================================================================
@@ -1160,7 +1325,10 @@
       voiceOn: true,
       cwWordIdx: 0,
       cwGrid: {},
-      audioToken: 0
+      audioToken: 0,
+      holidayTrackIdx: 0,
+      holidayPlaying: false,
+      holidayVolume: 0.25
     };
 
     // Выделенный плеер для воспроизведения дорожки текущего видеоролика
@@ -1209,7 +1377,7 @@
         utterance.rate = 1.0;
         window.speechSynthesis.speak(utterance);
       } catch (err) {
-        // Игнорируем ошибку синтеза речи в окружении без TTS
+        // Игнорируем ошибку синтеза речи
       }
     }
 
@@ -1251,7 +1419,7 @@
             voicePlayer.currentTime = Math.max(0, appState.sec);
           }
         } catch (err) {
-          // Игнорируем ошибку позиционирования до полной готовности потока
+          // Игнорируем ошибку позиционирования
         }
 
         try {
@@ -1280,7 +1448,201 @@
       }
     }
 
+    // =======================================================================
+    // НОВОГОДНИЕ ЭФФЕКТЫ: ГИРЛЯНДА, ПАДАЮЩИЙ СНЕГ И МУЗЫКАЛЬНЫЙ МИНИ-ПЛЕЕР
+    // =======================================================================
+    function renderChristmasGarland() {
+      const container = document.getElementById('christmas-garland');
+      if (!container) return;
+      const colors = ['#EF4444', '#FCD34D', '#22C55E', '#38BDF8', '#F97316'];
+      const count = 26;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const color = colors[i % colors.length];
+        const delay = (i * 0.18).toFixed(2);
+        html += `
+          <div class="flex flex-col items-center shrink-0">
+            <span class="w-1.5 h-1.5 bg-[#15803D] rounded-t-sm"></span>
+            <span class="garland-bulb w-2.5 h-3.5 rounded-full"
+                  style="background:${color}; box-shadow: 0 0 8px ${color}; animation-delay:${delay}s;"></span>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function initSnowfallCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const targetCount = Math.min(90, Math.max(35, Math.floor(width / 18)));
+        flakes = Array.from({ length: targetCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.4 + Math.random() * 2.8,
+          speedY: 0.45 + Math.random() * 1.15,
+          driftX: (Math.random() - 0.5) * 0.55,
+          alpha: 0.35 + Math.random() * 0.55
+        }));
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.speedY;
+          f.x += f.driftX + Math.sin(f.y * 0.015) * 0.25;
+
+          if (f.y > height + 5) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateSnow);
+      }
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    function initHolidayMusicWidget() {
+      const mediaEl = document.getElementById('holiday-media-player');
+      if (!mediaEl) return;
+      mediaEl.volume = appState.holidayVolume;
+      selectHolidayTrack(0, false);
+
+      mediaEl.addEventListener('error', () => {
+        appState.holidayPlaying = false;
+        updateHolidayPlayerUI();
+        showToast('Не найден файл ' + HOLIDAY_TRACKS[appState.holidayTrackIdx].src + ' рядом с index.html', 'error');
+      });
+    }
+
+    function updateHolidayPlayerUI() {
+      const track = HOLIDAY_TRACKS[appState.holidayTrackIdx];
+      document.getElementById('holiday-track-name').textContent = track.label;
+      document.getElementById('holiday-play-label').textContent = appState.holidayPlaying ? 'Пауза' : 'Включить';
+
+      const statusEl = document.getElementById('holiday-status-dot');
+      if (appState.holidayPlaying) {
+        statusEl.textContent = 'Играет';
+        statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#15803D] text-[#F8FAFC] border border-[#FCD34D] shrink-0';
+      } else {
+        statusEl.textContent = 'Пауза';
+        statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#112E26] text-[#94A3B8] border border-[#F59E0B]/40 shrink-0';
+      }
+
+      const btnXmas = document.getElementById('btn-track-christmas');
+      const btnNy = document.getElementById('btn-track-newyear');
+      if (appState.holidayTrackIdx === 0) {
+        btnXmas.className = 'py-1 px-2 rounded-lg text-[11px] font-bold transition bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/60';
+        btnNy.className = 'py-1 px-2 rounded-lg text-[11px] font-bold transition text-[#CBD5E1] hover:text-white';
+      } else {
+        btnNy.className = 'py-1 px-2 rounded-lg text-[11px] font-bold transition bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/60';
+        btnXmas.className = 'py-1 px-2 rounded-lg text-[11px] font-bold transition text-[#CBD5E1] hover:text-white';
+      }
+    }
+
+    function selectHolidayTrack(idx, autoPlayIfActive = true) {
+      const mediaEl = document.getElementById('holiday-media-player');
+      if (!mediaEl) return;
+
+      const wasPlaying = appState.holidayPlaying;
+      appState.holidayTrackIdx = idx === 1 ? 1 : 0;
+      const track = HOLIDAY_TRACKS[appState.holidayTrackIdx];
+
+      try {
+        mediaEl.pause();
+        mediaEl.src = track.src;
+        mediaEl.volume = appState.holidayVolume;
+        mediaEl.load();
+      } catch (err) {
+        // Игнорируем ошибку подготовки потока
+      }
+
+      if (wasPlaying && autoPlayIfActive) {
+        try {
+          const p = mediaEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              appState.holidayPlaying = false;
+              updateHolidayPlayerUI();
+            });
+          }
+        } catch (err) {
+          appState.holidayPlaying = false;
+        }
+      }
+
+      updateHolidayPlayerUI();
+    }
+
+    function toggleHolidayMusic() {
+      const mediaEl = document.getElementById('holiday-media-player');
+      if (!mediaEl) return;
+
+      if (appState.holidayPlaying) {
+        try {
+          mediaEl.pause();
+        } catch (err) {
+          // Игнорируем
+        }
+        appState.holidayPlaying = false;
+        updateHolidayPlayerUI();
+      } else {
+        const track = HOLIDAY_TRACKS[appState.holidayTrackIdx];
+        if (!mediaEl.getAttribute('src')) {
+          mediaEl.src = track.src;
+        }
+        mediaEl.volume = appState.holidayVolume;
+        try {
+          const playPromise = mediaEl.play();
+          appState.holidayPlaying = true;
+          updateHolidayPlayerUI();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              appState.holidayPlaying = false;
+              updateHolidayPlayerUI();
+              showToast('Не удалось запустить ' + track.src + '. Проверьте наличие файла в репозитории.', 'error');
+            });
+          }
+        } catch (err) {
+          appState.holidayPlaying = false;
+          updateHolidayPlayerUI();
+        }
+      }
+    }
+
+    function changeHolidayVolume(val) {
+      const vol = Math.min(1, Math.max(0, Number(val)));
+      appState.holidayVolume = vol;
+      const mediaEl = document.getElementById('holiday-media-player');
+      if (mediaEl) {
+        mediaEl.volume = vol;
+      }
+      document.getElementById('holiday-volume-pct').textContent = `${Math.round(vol * 100)}%`;
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      renderChristmasGarland();
+      initSnowfallCanvas();
+      initHolidayMusicWidget();
       initParticles('hero-particles', 14);
       initParticles('divider-particles', 10);
       applyUserVideosFromHooks();
@@ -1298,7 +1660,7 @@
         const top = (i * 13 + 15) % 85;
         const dur = 5 + (i % 5) * 2;
         const delay = (i % 4) * 1.2;
-        const color = i % 2 === 0 ? 'rgba(197, 155, 39, 0.45)' : 'rgba(163, 34, 34, 0.45)';
+        const color = i % 2 === 0 ? 'rgba(252, 211, 77, 0.55)' : 'rgba(185, 28, 28, 0.45)';
         html += `<span class="ambient-ember" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
       }
       el.innerHTML = html;
@@ -1321,9 +1683,9 @@
       const box = document.getElementById('toast-container');
       const div = document.createElement('div');
       const palette = {
-        success: 'bg-emerald-950 text-[#F5EBDD] border-emerald-400',
-        error: 'bg-[#741414] text-[#F5EBDD] border-[#C59B27]',
-        info: 'bg-[#26170E] text-[#E5C158] border-[#C59B27]'
+        success: 'bg-emerald-950 text-[#F8FAFC] border-emerald-400',
+        error: 'bg-[#881337] text-[#F8FAFC] border-[#FCD34D]',
+        info: 'bg-[#112E26] text-[#FCD34D] border-[#F59E0B]'
       };
       div.className = `pointer-events-auto px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold shadow-2xl fade-in ${palette[variant] || palette.info}`;
       div.textContent = msg;
@@ -1349,11 +1711,11 @@
       const btnPhr = document.getElementById('btn-topic-phraseology');
       const btnWord = document.getElementById('btn-topic-wordformation');
       if (topic === 'phraseology') {
-        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow';
-        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white';
+        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/70 shadow';
+        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#E2E8F0] hover:text-white';
       } else {
-        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#A32222] text-[#F5EBDD] border border-[#C59B27]/60 shadow';
-        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#D7C39F] hover:text-white';
+        btnWord.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-[#B91C1C] text-[#F8FAFC] border border-[#FCD34D]/70 shadow';
+        btnPhr.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-[#E2E8F0] hover:text-white';
       }
       document.getElementById('active-topic-heading').textContent = CONTENT_DATA[topic].name;
       document.getElementById('memo-topic-title').textContent = CONTENT_DATA[topic].name;
@@ -1376,16 +1738,16 @@
           <button onclick="selectVideo(${idx})"
             class="text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-center gap-3.5 ${
               active
-                ? 'bg-[#26170E] text-[#F5EBDD] border-[#C59B27] shadow-xl'
-                : 'bg-[#1C110A] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]/75'
+                ? 'bg-[#112E26] text-[#F8FAFC] border-[#F59E0B] shadow-xl'
+                : 'bg-[#0C231D] text-[#E2E8F0] border-[#F59E0B]/35 hover:border-[#F59E0B]/80'
             }">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center font-ornate font-bold text-xl shrink-0 border ${
-              active ? 'bg-[#A32222] text-[#F5EBDD] border-[#C59B27]' : 'bg-[#26170E] text-[#E5C158] border-[#C59B27]/40'
+              active ? 'bg-[#B91C1C] text-[#F8FAFC] border-[#FCD34D]' : 'bg-[#112E26] text-[#FCD34D] border-[#F59E0B]/45'
             }">
               ${v.roman}
             </div>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-[#E5C158]' : 'text-[#C59B27]'}">
+              <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-[#FCD34D]' : 'text-[#F59E0B]'}">
                 02:00 • Тест и кроссворд
               </div>
               <div class="font-display font-bold text-sm sm:text-base mt-0.5">
@@ -1446,7 +1808,7 @@
       const box = document.getElementById('anime-scene-buttons');
       box.innerHTML = chapters.map((ch, i) => `
         <button id="scene-btn-${i}" onclick="jumpToScene(${i})"
-          class="px-2 py-1 rounded text-[11px] font-bold border transition bg-[#26170E] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]">
+          class="px-2 py-1 rounded text-[11px] font-bold border transition bg-[#112E26] text-[#E2E8F0] border-[#F59E0B]/35 hover:border-[#F59E0B]">
           Сцена ${i + 1}
         </button>
       `).join('');
@@ -1549,8 +1911,8 @@
           const btn = document.getElementById(`scene-btn-${i}`);
           if (btn) {
             btn.className = i === idx
-              ? 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#A32222] text-[#F5EBDD] border-[#C59B27]'
-              : 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#26170E] text-[#D7C39F] border-[#C59B27]/35 hover:border-[#C59B27]';
+              ? 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#B91C1C] text-[#F8FAFC] border-[#FCD34D]'
+              : 'px-2 py-1 rounded text-[11px] font-bold border transition bg-[#112E26] text-[#E2E8F0] border-[#F59E0B]/35 hover:border-[#F59E0B]';
           }
         });
 
@@ -1558,21 +1920,21 @@
         if (ch.type === 'intro') {
           bodyEl.innerHTML = `
             <div class="space-y-3 fade-in scene-float">
-              <h4 class="font-display text-xl sm:text-2xl font-bold text-[#21130B]">${CONTENT_DATA[appState.topic].videos[appState.videoIdx].title}</h4>
-              <ul class="space-y-2 text-xs sm:text-sm text-[#2E1B11]">
-                ${ch.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold text-[#A32222]">•</span><span>${b}</span></li>`).join('')}
+              <h4 class="font-display text-xl sm:text-2xl font-bold text-[#0F241D]">${CONTENT_DATA[appState.topic].videos[appState.videoIdx].title}</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#1E3A2F]">
+                ${ch.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold text-[#B91C1C]">•</span><span>${b}</span></li>`).join('')}
               </ul>
             </div>
           `;
         } else if (ch.type === 'work') {
           bodyEl.innerHTML = `
             <div class="space-y-4 fade-in scene-float">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Фрагмент работы над проектом</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">Фрагмент работы над проектом</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 ${ch.stats.map(s => `
-                  <div class="bg-[#F6ECD6] border-2 border-[#8A6424] rounded-xl p-3.5 text-center">
-                    <div class="font-display font-bold text-base text-[#A32222]">${s.v}</div>
-                    <div class="text-xs font-semibold text-[#452B18] mt-1">${s.k}</div>
+                  <div class="bg-[#FFFBEB] border-2 border-[#D97706] rounded-xl p-3.5 text-center shadow-sm">
+                    <div class="font-display font-bold text-base text-[#B91C1C]">${s.v}</div>
+                    <div class="text-xs font-semibold text-[#1E3A2F] mt-1">${s.k}</div>
                   </div>
                 `).join('')}
               </div>
@@ -1582,25 +1944,25 @@
           bodyEl.innerHTML = `
             <div class="space-y-3 fade-in scene-float">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="p-3.5 rounded-xl bg-[#A32222]/10 border-2 border-[#A32222]">
-                  <div class="text-[11px] font-bold uppercase text-[#A32222] mb-1">Исходный вариант</div>
-                  <div class="text-xs sm:text-sm font-bold text-[#21130B]">${ch.wrong}</div>
+                <div class="p-3.5 rounded-xl bg-[#B91C1C]/10 border-2 border-[#B91C1C]">
+                  <div class="text-[11px] font-bold uppercase text-[#B91C1C] mb-1">Исходный вариант</div>
+                  <div class="text-xs sm:text-sm font-bold text-[#0F241D]">${ch.wrong}</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-emerald-900/10 border-2 border-emerald-800">
-                  <div class="text-[11px] font-bold uppercase text-emerald-900 mb-1">Исправление</div>
-                  <div class="text-xs sm:text-sm font-bold text-[#21130B]">${ch.right}</div>
+                <div class="p-3.5 rounded-xl bg-emerald-800/10 border-2 border-emerald-700">
+                  <div class="text-[11px] font-bold uppercase text-emerald-800 mb-1">Исправление</div>
+                  <div class="text-xs sm:text-sm font-bold text-[#0F241D]">${ch.right}</div>
                 </div>
               </div>
-              <div class="p-3 rounded-xl bg-[#F6ECD6] border border-[#8A6424] text-xs sm:text-sm text-[#21130B]">
-                <span class="font-bold text-[#A32222]">Объяснение:</span> ${ch.explain}
+              <div class="p-3 rounded-xl bg-[#FFFBEB] border border-[#D97706] text-xs sm:text-sm text-[#0F241D]">
+                <span class="font-bold text-[#B91C1C]">Объяснение:</span> ${ch.explain}
               </div>
             </div>
           `;
         } else {
           bodyEl.innerHTML = `
             <div class="space-y-3 fade-in scene-float">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Совет по предупреждению ошибок</div>
-              <div class="p-4 rounded-xl bg-[#F6ECD6] border-2 border-[#8A6424] text-sm sm:text-base font-bold text-[#21130B] leading-relaxed">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">Совет по предупреждению ошибок</div>
+              <div class="p-4 rounded-xl bg-[#FFFBEB] border-2 border-[#D97706] text-sm sm:text-base font-bold text-[#0F241D] leading-relaxed">
                 ${ch.advice}
               </div>
             </div>
@@ -1618,12 +1980,12 @@
       const list = document.getElementById('mini-quiz-list');
 
       list.innerHTML = quiz.map((item, qIdx) => `
-        <div class="space-y-2 pb-3 border-b border-[#8A6424]/30 last:border-none last:pb-0">
-          <div class="text-xs sm:text-sm font-bold text-[#21130B]">${qIdx + 1}. ${item.q}</div>
+        <div class="space-y-2 pb-3 border-b border-[#D97706]/30 last:border-none last:pb-0">
+          <div class="text-xs sm:text-sm font-bold text-[#0F241D]">${qIdx + 1}. ${item.q}</div>
           <div class="space-y-1.5">
             ${item.options.map((opt, oIdx) => `
-              <label class="flex items-start gap-2 p-2 rounded-xl bg-[#F6ECD6] border border-[#8A6424]/50 hover:border-[#A32222] cursor-pointer text-xs sm:text-sm">
-                <input type="radio" name="mq_item_${qIdx}" value="${oIdx}" class="mt-0.5 accent-[#A32222]" />
+              <label class="flex items-start gap-2 p-2 rounded-xl bg-[#FFFBEB] border border-[#D97706]/50 hover:border-[#B91C1C] cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="mq_item_${qIdx}" value="${oIdx}" class="mt-0.5 accent-[#B91C1C]" />
                 <span>${opt}</span>
               </label>
             `).join('')}
@@ -1644,10 +2006,10 @@
 
         if (chosen && Number(chosen.value) === item.correct) {
           rightCount++;
-          expEl.className = 'text-xs p-2.5 rounded-lg bg-emerald-900/15 border border-emerald-800 text-emerald-950 font-medium';
+          expEl.className = 'text-xs p-2.5 rounded-lg bg-emerald-900/15 border border-emerald-700 text-emerald-950 font-medium';
           expEl.textContent = `Верно. ${item.explain}`;
         } else {
-          expEl.className = 'text-xs p-2.5 rounded-lg bg-[#A32222]/15 border border-[#A32222] text-[#741414] font-medium';
+          expEl.className = 'text-xs p-2.5 rounded-lg bg-[#B91C1C]/15 border border-[#B91C1C] text-[#881337] font-medium';
           expEl.textContent = `Неверно. Правильный ответ: «${item.options[item.correct]}». ${item.explain}`;
         }
       });
@@ -1687,7 +2049,7 @@
       const activeW = cw.words[appState.cwWordIdx];
 
       document.getElementById('cw-active-clue').innerHTML =
-        `<span class="font-bold text-[#A32222]">${activeW.num} (${activeW.dir === 'across' ? 'по горизонтали' : 'по вертикали'}):</span> ${activeW.clue}`;
+        `<span class="font-bold text-[#B91C1C]">${activeW.num} (${activeW.dir === 'across' ? 'по горизонтали' : 'по вертикали'}):</span> ${activeW.clue}`;
 
       const grid = document.getElementById('crossword-grid');
       grid.style.gridTemplateColumns = `repeat(${cw.cols}, minmax(0, 1fr))`;
@@ -1698,21 +2060,21 @@
           const key = `${r}_${c}`;
           const cell = map[key];
           if (!cell) {
-            html += `<div class="cw-cell bg-[#B59C6D]/45 rounded"></div>`;
+            html += `<div class="cw-cell bg-[#A7F3D0]/50 rounded"></div>`;
           } else {
             const hi = cell.words.includes(appState.cwWordIdx);
             const val = appState.cwGrid[key] || '';
             const badge = cell.num
-              ? `<span class="absolute top-0.5 left-1 text-[9px] font-bold text-[#A32222] leading-none pointer-events-none">${cell.num}</span>`
+              ? `<span class="absolute top-0.5 left-1 text-[9px] font-bold text-[#B91C1C] leading-none pointer-events-none">${cell.num}</span>`
               : '';
             html += `
               <div onclick="focusCwCell(${r}, ${c})"
-                   class="cw-cell relative rounded border-2 flex items-center justify-center bg-[#FAF3E3] ${hi ? 'border-[#A32222] bg-amber-100' : 'border-[#8A6424]'}">
+                   class="cw-cell relative rounded border-2 flex items-center justify-center bg-white ${hi ? 'border-[#B91C1C] bg-amber-100' : 'border-[#15803D]'}">
                 ${badge}
                 <input id="cwi-${r}-${c}" type="text" maxlength="1" value="${val}"
                        onfocus="focusCwCell(${r}, ${c})"
                        oninput="typeCwLetter(event, ${r}, ${c})"
-                       class="cw-input text-[#21130B]" />
+                       class="cw-input text-[#0F241D]" />
               </div>
             `;
           }
@@ -1724,11 +2086,11 @@
         <div onclick="pickCwWord(${i})"
              class="p-2.5 rounded-xl border cursor-pointer transition ${
                i === appState.cwWordIdx
-                 ? 'bg-[#F6ECD6] border-[#A32222] text-[#21130B] font-bold'
-                 : 'bg-[#EFE2C8]/70 border-[#8A6424]/45 text-[#3B2316] hover:bg-[#F6ECD6]'
+                 ? 'bg-[#FFFBEB] border-[#B91C1C] text-[#0F241D] font-bold'
+                 : 'bg-white/80 border-[#D97706]/45 text-[#1E3A2F] hover:bg-[#FFFBEB]'
              }">
-          <span class="font-bold text-[#A32222]">${w.num}.</span>
-          <span class="text-[11px] uppercase font-bold text-[#6B4B19] mr-1">[${w.dir === 'across' ? 'гориз.' : 'верт.'}]</span>
+          <span class="font-bold text-[#B91C1C]">${w.num}.</span>
+          <span class="text-[11px] uppercase font-bold text-[#15803D] mr-1">[${w.dir === 'across' ? 'гориз.' : 'верт.'}]</span>
           <span>${w.clue}</span>
         </div>
       `).join('');
@@ -1813,12 +2175,12 @@
         if ((appState.cwGrid[key] || '').toUpperCase() === map[key].letter) {
           ok++;
           if (wrap) {
-            wrap.classList.remove('border-[#A32222]', 'bg-rose-100');
+            wrap.classList.remove('border-[#B91C1C]', 'bg-rose-100');
             wrap.classList.add('border-emerald-700', 'bg-emerald-100');
           }
         } else if (wrap) {
           wrap.classList.remove('border-emerald-700', 'bg-emerald-100');
-          wrap.classList.add('border-[#A32222]', 'bg-rose-100');
+          wrap.classList.add('border-[#B91C1C]', 'bg-rose-100');
         }
       });
       showToast(`Кроссворд: верно ${ok} из ${total} букв`, ok === total ? 'success' : 'info');
@@ -1831,15 +2193,15 @@
       const tasks = CONTENT_DATA[appState.topic].sorTasks;
       document.getElementById('sor-result-box').classList.add('hidden');
       document.getElementById('sor-questions-container').innerHTML = tasks.map((t, idx) => `
-        <div class="p-4 sm:p-5 rounded-2xl bg-[#1C110A] border border-[#C59B27]/40 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#E5C158]">
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#0C231D] border border-[#F59E0B]/40 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#FCD34D]">
             Задание ${idx + 1} из 5 • ${t.type}
           </div>
-          <div class="text-sm sm:text-base font-bold text-[#F5EBDD]">${t.q}</div>
+          <div class="text-sm sm:text-base font-bold text-[#F8FAFC]">${t.q}</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             ${t.options.map((opt, oIdx) => `
-              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#26170E] border border-[#C59B27]/30 hover:border-[#C59B27] cursor-pointer text-xs sm:text-sm text-[#E6D6BC]">
-                <input type="radio" name="sor_q_${idx}" value="${oIdx}" class="mt-0.5 accent-[#A32222]" />
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#112E26] border border-[#F59E0B]/30 hover:border-[#FCD34D] cursor-pointer text-xs sm:text-sm text-[#E2E8F0]">
+                <input type="radio" name="sor_q_${idx}" value="${oIdx}" class="mt-0.5 accent-[#B91C1C]" />
                 <span>${opt}</span>
               </label>
             `).join('')}
@@ -1860,10 +2222,10 @@
 
         if (sel && Number(sel.value) === t.correct) {
           score++;
-          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-emerald-950/80 border border-emerald-500 text-emerald-100';
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-emerald-950/85 border border-emerald-400 text-emerald-100';
           fb.textContent = `Верно. ${t.explain}`;
         } else {
-          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-[#741414]/80 border border-[#C59B27] text-[#F5EBDD]';
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm bg-[#881337]/85 border border-[#FCD34D] text-[#F8FAFC]';
           fb.textContent = `Ошибка. Верный вариант: «${t.options[t.correct]}». ${t.explain}`;
         }
       });
@@ -1889,10 +2251,10 @@
       const rules = CONTENT_DATA[appState.topic].memoRules;
       document.getElementById('memo-rules-grid').innerHTML = rules.map(r => `
         <div class="parchment-sheet rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#A32222]">Правило ${r.num}</div>
-          <h3 class="font-display font-bold text-base text-[#21130B]">${r.title}</h3>
-          <p class="lettrine text-xs sm:text-sm text-[#2E1B11] leading-relaxed">${r.rule}</p>
-          <div class="pt-2 border-t border-[#8A6424]/35 text-xs font-semibold text-[#6B4B19]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">Правило ${r.num}</div>
+          <h3 class="font-display font-bold text-base text-[#0F241D]">${r.title}</h3>
+          <p class="lettrine text-xs sm:text-sm text-[#1E3A2F] leading-relaxed">${r.rule}</p>
+          <div class="pt-2 border-t border-[#D97706]/35 text-xs font-semibold text-[#15803D]">
             Пример: ${r.example}
           </div>
         </div>
